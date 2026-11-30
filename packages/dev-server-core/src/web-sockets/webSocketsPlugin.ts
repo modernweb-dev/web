@@ -127,8 +127,6 @@ export function webSocketsPlugin(): Plugin {
           }
         }
 
-window.addEventListener('unload', () => {});
-
 const { protocol, host } = new URL(import.meta.url);
 const webSocketUrl = \`ws\${protocol === 'https:' ? 's' : ''}://\${host}/${NAME_WEB_SOCKET_API}\`;
 
@@ -182,6 +180,13 @@ function setupWebSocket() {
       return messageId;
     };
     window.__WDS_WEB_SOCKET__ = { webSocket, webSocketOpened, getNextMessageId };
+
+    // close the connection explicitly when navigating away
+    // otherwise the page with an open web socket connection can be kept alive in the bfcache
+    // and the server hangs waiting for the test to finish, resulting in timeouts
+    window.addEventListener('pagehide', () => {
+      webSocket.close();
+    });
   }
 
   sendMessage = async (message) => {
