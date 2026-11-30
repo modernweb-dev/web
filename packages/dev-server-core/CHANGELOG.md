@@ -1,5 +1,14 @@
 # @web/dev-server-core
 
+## 1.0.5
+
+### Patch Changes
+
+- c37bc06: Reject `start()` with the `EADDRINUSE` error when the port is in use, instead of crashing the process with an uncaught exception.
+- b10d5b5: close the web socket on `pagehide` to fix timeouts
+- 9e307bc: remove dependency on open
+- 426bf49: Store the bound port in `config.port`, so `port: 0` reports the real port.
+
 ## 1.0.4
 
 ### Patch Changes
