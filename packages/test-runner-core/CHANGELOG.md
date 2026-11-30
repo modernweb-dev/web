@@ -1,5 +1,18 @@
 # @web/test-runner-core
 
+## 1.0.3
+
+### Patch Changes
+
+- 9e307bc: remove dependency on open
+- b0c8ba2: Use the bound port for test sessions, so `port: 0` works.
+- 9828179: Fetch source maps from the bound port, so stacks are mapped with `port: 0`.
+- Updated dependencies [c37bc06]
+- Updated dependencies [b10d5b5]
+- Updated dependencies [9e307bc]
+- Updated dependencies [426bf49]
+  - @web/dev-server-core@1.0.5
+
 ## 1.0.2
 
 ### Patch Changes
