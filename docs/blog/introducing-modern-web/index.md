@@ -37,13 +37,13 @@ We have been working on a lot of different projects in the last couple of years.
 
 ## Guides
 
-On our all-new [website](https://modern-web.dev), we have a dedicated [Guides](../../guides/index.md) section. It is meant to help you become confident in building for the modern web. It features step by step guides to work with our tools, and we document common issues developers run into when doing buildless development.
+On our all-new [website](https://modern-web.dev), we have a dedicated [Guides](https://modern-web.dev/guides/) section. It is meant to help you become confident in building for the modern web. It features step by step guides to work with our tools, and we document common issues developers run into when doing buildless development.
 
 This section is a work in progress, we're looking to add more over time and would love your feedback and improvements. Feel free to hit "Edit this page on GitHub!", [open issues](https://github.com/modernweb-dev/web/issues/new) or [join the discussions](https://github.com/modernweb-dev/web/discussions).
 
 ## Web Test Runner
 
-We are very excited to announce [web test runner](../../docs/test-runner/overview.md), one of the major projects we have been working on for the past months.
+We are very excited to announce [web test runner](https://modern-web.dev/docs/test-runner/overview/), one of the major projects we have been working on for the past months.
 
 There are already a lot of testing solutions out there today. Unfortunately, all of them either run tests in Node.js and mock browser APIs using something like JSDom, or they don't support native es modules out of the box.
 
@@ -55,21 +55,21 @@ That's why we created web test runner.
 
 Some of the highlights of our test runner:
 
-- Headless testing using [Puppeteer](../../docs/test-runner/browser-launchers/puppeteer.md), [Playwright](../../docs/test-runner/browser-launchers/playwright.md), or [Selenium](../../docs/test-runner/browser-launchers/selenium.md). <br>
+- Headless testing using [Puppeteer](https://modern-web.dev/docs/test-runner/browser-launchers/puppeteer/), [Playwright](https://modern-web.dev/docs/test-runner/browser-launchers/playwright/), or [Selenium](https://modern-web.dev/docs/test-runner/browser-launchers/selenium/). <br>
 - Reports logs, 404s, and errors from the browser.
 - Debug opens a real browser window with devtools.
-- Mock ES modules via [Import Maps](../../docs/test-runner/writing-tests/mocking.md).
+- Mock ES modules via [Import Maps](https://modern-web.dev/docs/test-runner/writing-tests/mocking/).
 - Exposes browser properties like viewport size and dark mode.
 - Runs tests in parallel and isolation.
 - Interactive watch mode.
 - Fast development by rerunning only changed tests.
-- Powered by [esbuild](../../docs/dev-server/plugins/esbuild.md) and [rollup plugins](../../docs/dev-server/plugins/rollup.md).
+- Powered by [esbuild](https://modern-web.dev/docs/dev-server/plugins/esbuild/) and [rollup plugins](https://modern-web.dev/docs/dev-server/plugins/rollup/).
 
 ### Getting started
 
 There is a beta version of the test runner available today on NPM as `@web/test-runner`. It is almost feature-complete, we will have a v1 release soon!
 
-If you want get started now take a look at our Web Test Runner [Getting Started Guide](../../guides/test-runner/getting-started.md).
+If you want get started now take a look at our Web Test Runner [Getting Started Guide](https://modern-web.dev/guides/test-runner/getting-started/).
 
 ## Web Dev Server
 
@@ -84,10 +84,10 @@ If you're doing buildless development, you can use any web server for developmen
 - Resolve bare module imports using `--node-resolve`.
 - Auto reload on file changes with `--watch`.
 - Compatibility with older browsers using `--esbuild-target`.
-- Extensive [plugin system](../../docs/dev-server/plugins/overview.md).
-- Integration with [esbuild](../../docs/dev-server/plugins/esbuild.md) for fast transformation of JS, TS and JSX.
-- Reuse most [rollup plugins](../../docs/dev-server/plugins/rollup.md) in the dev server.
-- Plugin for polyfilling [Import maps](../../docs/dev-server/plugins/import-maps.md) during development.
+- Extensive [plugin system](https://modern-web.dev/docs/dev-server/plugins/overview/).
+- Integration with [esbuild](https://modern-web.dev/docs/dev-server/plugins/esbuild/) for fast transformation of JS, TS and JSX.
+- Reuse most [rollup plugins](https://modern-web.dev/docs/dev-server/plugins/rollup/) in the dev server.
+- Plugin for polyfilling [Import maps](https://modern-web.dev/docs/dev-server/plugins/import-maps/) during development.
 
 Our web dev server is not quite finished _yet_, but we've already built the basic parts to power our web test runner. This means that many of the listed features and plugins apply to our test runner as well.
 

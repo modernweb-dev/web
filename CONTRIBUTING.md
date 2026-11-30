@@ -21,7 +21,7 @@ git remote add upstream git@github.com:modernweb-dev/web.git
 
 ## Preparing Your Local Environment for Development
 
-Now that you have cloned the repository, ensure you have node 18+ installed, then run the following command to set up the development environment.
+Now that you have cloned the repository, ensure you have Node.js 22.17+ or 24+ installed, then run the following command to set up the development environment.
 
 ```sh
 npm install
@@ -29,6 +29,16 @@ npm run build
 ```
 
 This will download and install all packages needed.
+
+### Documentation site
+
+The site uses Rocket Pages in `docs/pages/`. Each Page declares its public URL in `config.path`.
+Run `npm start` for the development server and `npm run rocket:build` to build the site into
+`_site/`. Search is generated from the Pages as part of the site build.
+
+The original `docs/blog/introducing-modern-web/index.md` is still used by `dev-to-git`. When
+changing that article, update both it and its Rocket Page until the publishing integration is
+migrated.
 
 ## Making Your Changes
 
