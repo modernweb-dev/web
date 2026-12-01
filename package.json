@@ -58,7 +58,7 @@
     "@types/fs-extra": "^11.0.4",
     "@types/node": "*",
     "alex": "^11.0.0",
-    "concurrently": "^8.0.1",
+    "concurrently": "^10.0.7",
     "deepmerge": "^4.2.2",
     "dev-to-git": "^1.4.1",
     "eslint": "^10.16.0",
