@@ -1,10 +1,15 @@
-import { rocketBlog } from '@rocket/blog';
-import { absoluteBaseUrlNetlify } from '@rocket/core/helpers';
-import { rocketLaunch } from '@rocket/launch';
-import { rocketSearch } from '@rocket/search';
-
+/** @type {import('@rocket/js/types.js').RocketConfig} */
 export default {
-  presets: [rocketLaunch(), rocketBlog(), rocketSearch()],
-  absoluteBaseUrl: absoluteBaseUrlNetlify('http://localhost:8080'),
-  serviceWorkerName: 'sw.js',
+  includeGlobs: ['docs/pages/**/*.rocket.{md,js}'],
+  siteOrigin: 'https://modern-web.dev',
+  siteHeadMetadata: {
+    siteName: 'Modern Web',
+    defaultDescription: 'Guides, tools and libraries for modern web development.',
+    language: 'en',
+    icons: {
+      ico: '/favicon.ico',
+      appleTouchIcon: '/_merged_assets/_static/icons/apple-touch-icon.png',
+    },
+    themeColor: '#1d3557',
+  },
 };
