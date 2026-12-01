@@ -61,8 +61,8 @@
     "concurrently": "^8.0.1",
     "deepmerge": "^4.2.2",
     "dev-to-git": "^1.4.1",
-    "eslint": "^10.6.0",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "globals": "^17.7.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.11",
@@ -74,7 +74,7 @@
     "rimraf": "^4.4.1",
     "rollup": "^4.4.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.62.1",
+    "typescript-eslint": "^8.74.0",
     "wireit": "^0.14.2"
   },
   "lint-staged": {
