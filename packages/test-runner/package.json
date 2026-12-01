@@ -102,6 +102,6 @@
     "@web/test-runner-saucelabs": "^1.0.1",
     "babel-plugin-istanbul": "^6.0.0",
     "chai": "^6.0.0",
-    "concurrently": "^8.0.1"
+    "concurrently": "^10.0.7"
   }
 }
