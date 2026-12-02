@@ -17,10 +17,10 @@ describe('extractAssets', () => {
       'image-c.png': 'image-c.png',
       'image-a.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="red" /></svg>`,
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'image-c.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="blue" /></svg>`,
       'styles.css': css`
         :root {
@@ -105,10 +105,10 @@ describe('extractAssets', () => {
     const rootDir = createApp({
       'image-a.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="red" /></svg>`,
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'styles.css': css`
         :root {
           color: blue;

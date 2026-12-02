@@ -191,34 +191,34 @@ describe('rollup-plugin-import-meta-assets', () => {
     assert.equal(
       assets['assets/one-QPKGlwhS.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="red"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="red"
+        /></svg>`}<!-- minified -->`,
     );
     assert.equal(
       assets['assets/two-T4ecKj7d.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="green"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`}<!-- minified -->`,
     );
     assert.equal(
       assets['assets/three-LuNZrcLX.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="blue"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="blue"
+        /></svg>`}<!-- minified -->`,
     );
     assert.equal(
       assets['assets/four-Cf59sBI1.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="orange"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="orange"
+        /></svg>`}<!-- minified -->`,
     );
     assert.equal(assets['assets/image-B360jR14.jpg'], 'image.jpg');
   });
@@ -301,34 +301,34 @@ describe('rollup-plugin-import-meta-assets', () => {
     assert.equal(
       assets['assets/one-QPKGlwhS.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="red"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="red"
+        /></svg>`}<!-- minified -->`,
     );
     assert.equal(
       assets['assets/two-T4ecKj7d.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="green"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`}<!-- minified -->`,
     );
     assert.equal(
       assets['assets/three-LuNZrcLX.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="blue"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="blue"
+        /></svg>`}<!-- minified -->`,
     );
     assert.equal(
       assets['assets/four-Cf59sBI1.svg'],
       svg`${svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="orange"
-            /></svg>`}<!-- minified -->`,
+          width="1"
+          height="1"
+          fill="orange"
+        /></svg>`}<!-- minified -->`,
     );
   });
 
@@ -553,25 +553,25 @@ describe('rollup-plugin-import-meta-assets', () => {
         });
       `,
       'one/one-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="red"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="red"
+        /></svg>`,
       'one/two/two-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'one/two/three/three-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="blue"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="blue"
+        /></svg>`,
       'one/two/three/four/four-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="orange"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="orange"
+        /></svg>`,
     });
 
     const config = {
@@ -664,25 +664,25 @@ describe('rollup-plugin-import-meta-assets', () => {
         });
       `,
       'one/one-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="red"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="red"
+        /></svg>`,
       'one/two/two-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'one/two/three/three-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="blue"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="blue"
+        /></svg>`,
       'one/two/three/four/four-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="orange"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="orange"
+        /></svg>`,
     });
 
     const config = {
@@ -921,10 +921,10 @@ describe('rollup-plugin-import-meta-assets', () => {
       'app.js':
         'const backticksImg = new URL(`./one/one-deep.svg`, import.meta.url);\n\nconsole.log(backticksImg);\n',
       'one/one-deep.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="red"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="red"
+        /></svg>`,
     });
 
     const config = {
@@ -969,20 +969,20 @@ describe('rollup-plugin-import-meta-assets', () => {
         console.log(paths);
       `,
       'assets/images/image-one.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="red"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="red"
+        /></svg>`,
       'assets/images/image-two.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'assets/images/image-three.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="blue"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="blue"
+        /></svg>`,
     });
 
     const config = {
@@ -1163,20 +1163,20 @@ describe('rollup-plugin-import-meta-assets', () => {
           console.log(paths);
         `,
         'assets/images/image-one.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="red"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="red"
+          /></svg>`,
         'assets/images/image-two.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="green"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="green"
+          /></svg>`,
         'assets/images/image-three.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="blue"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="blue"
+          /></svg>`,
       });
 
       const config = {
@@ -1245,25 +1245,25 @@ describe('rollup-plugin-import-meta-assets', () => {
           console.log(paths);
         `,
         'assets/images/category-one/image-one.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="red"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="red"
+          /></svg>`,
         'assets/images/category-one/image-two.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="green"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="green"
+          /></svg>`,
         'assets/images/category-two/image-three.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="blue"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="blue"
+          /></svg>`,
         'assets/images/category-two/image-four.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="orange"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="orange"
+          /></svg>`,
       });
 
       const config = {
@@ -1341,25 +1341,25 @@ describe('rollup-plugin-import-meta-assets', () => {
           console.log(paths);
         `,
         'assets/images/category-one/static/image-one.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="red"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="red"
+          /></svg>`,
         'assets/images/category-one/static/image-two.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="green"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="green"
+          /></svg>`,
         'assets/images/category-two/static/image-three.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="blue"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="blue"
+          /></svg>`,
         'assets/images/category-two/static/image-four.svg': svg`<svg width="1" height="1"><rect
-              width="1"
-              height="1"
-              fill="orange"
-            /></svg>`,
+            width="1"
+            height="1"
+            fill="orange"
+          /></svg>`,
       });
 
       const config = {

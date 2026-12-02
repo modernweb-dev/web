@@ -1305,10 +1305,10 @@ describe('rollup-plugin-html', () => {
       'image-c.png': 'image-c.png',
       'image-a.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="red" /></svg>`,
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'image-c.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="blue" /></svg>`,
       'styles.css': css`
         :root {
@@ -1410,10 +1410,10 @@ describe('rollup-plugin-html', () => {
       'image-c.png': 'image-c.png',
       'image-a.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="red" /></svg>`,
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'styles.css': css`
         :root {
           color: blue;
@@ -1806,10 +1806,10 @@ describe('rollup-plugin-html', () => {
     const rootDir = createApp({
       'image-c.png': 'image-c.png',
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'styles.css': css`
         :root {
           color: blue;
@@ -2138,10 +2138,10 @@ describe('rollup-plugin-html', () => {
     const rootDir = createApp({
       'x/foo.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="yellow" /></svg>`,
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'styles.css': css`
         :root {
           color: blue;
@@ -2917,10 +2917,10 @@ describe('rollup-plugin-html', () => {
       'image-b.png': 'image-b.png',
       'image-a.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="red" /></svg>`,
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'styles.css': css`
         #a1 {
           background-image: url('image-a.png');
@@ -3048,10 +3048,10 @@ describe('rollup-plugin-html', () => {
       'image-b.png': 'image-b.png',
       'image-a.svg': svg`<svg width="1" height="1"><rect width="1" height="1" fill="red" /></svg>`,
       'image-b.svg': svg`<svg width="1" height="1"><rect
-            width="1"
-            height="1"
-            fill="green"
-          /></svg>`,
+          width="1"
+          height="1"
+          fill="green"
+        /></svg>`,
       'styles.css': css`
         #a1 {
           background-image: url('image-a.png');
