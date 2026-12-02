@@ -74,7 +74,7 @@
     "rollup": "^4.4.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.74.0",
-    "wireit": "^0.14.2"
+    "wireit": "^0.15.0"
   },
   "lint-staged": {
     "*.{ts,js,mjs,cjs}": [
