@@ -19,7 +19,8 @@ const normalizeOutput = (cwd: string, output: string) =>
   output
     .replace(NON_ZERO_TIME_VALUE_REGEX, 'time="<<computed>>"')
     .replace(USER_AGENT_STRING_REGEX, '"<<useragent>>"')
-    .replace(/(Context|n).<anonymous>/g, '<<anonymous>>')
+    // the function name in front of `<anonymous>` is the minified mocha frame, which changes between mocha versions
+    .replace(/\b[A-Za-z_$][\w$]*\.<anonymous>/g, '<<anonymous>>')
     // don't judge - normalizing paths for windblows
     .replace(/\/>/g, '🙈>')
     .replace(/<\//g, '<🙈')
