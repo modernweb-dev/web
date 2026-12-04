@@ -57,7 +57,7 @@ For all projects, the tsconfig/jsconfig configuration files are auto-generated. 
 If you made changes for which you want to trigger a release, you need to create a changeset.
 This documents your intent to release and allows you to specify a message that will be put into the changelog(s) of the package(s).
 
-[More information on changesets](https://github.com/atlassian/changesets)
+[More information on changesets](https://changesets.dev)
 
 To create a changeset, run:
 
