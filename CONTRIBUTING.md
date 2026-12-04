@@ -41,8 +41,11 @@ npm start
 
 The docs-only install skips the monorepo’s Git hook setup. A full `npm ci` also installs the site.
 
-Edit pages under `docs/`. Use Starlight frontmatter for page titles and add new pages to
-`site/sidebar.json`. Relative Markdown links work in both GitHub and the built site. The CSS guide
+Edit pages under `docs/`. Use Starlight frontmatter for page titles. For a new guide or reference
+page, insert its slug in the appropriate `items` array in `site/sidebar.json`. Array order sets
+the sidebar and Previous/Next order. Standalone pages can be published without a sidebar entry.
+
+Relative Markdown links work in both GitHub and the built site. The CSS guide
 uses an `html live` fence to render an example and its source.
 
 Run `npm run build:site` and then `npm run start:build` to preview the static output in `_site/`,

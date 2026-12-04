@@ -175,9 +175,5 @@
         ]
       }
     ]
-  },
-  {
-    "label": "Discover",
-    "items": ["blog", "discover/about", "discover/discord", "discover/slack"]
   }
 ]
