@@ -2,6 +2,7 @@ import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
+import { sections } from './src/sections';
 import { documentationLinks, liveHtmlExamples } from './markdown.mjs';
 
 export default defineConfig({
@@ -44,16 +45,17 @@ export default defineConfig({
       ],
       tableOfContents: { maxHeadingLevel: 2 },
       components: {
+        SiteTitle: './src/components/SiteTitle.astro',
         TwoColumnContent: './src/components/ArticleLayout.astro',
         PageFrame: './src/components/PageFrame.astro',
         PageTitle: './src/components/PageTitle.astro',
       },
       customCss: ['./src/site.css'],
       routeMiddleware: './src/sidebar.ts',
-      sidebar: ['Guides', 'Docs'].map(label => ({
+      sidebar: sections.map(({ label, id }) => ({
         label,
         collapsed: true,
-        items: [{ autogenerate: { directory: `../docs/${label.toLowerCase()}`, collapsed: true } }],
+        items: [{ autogenerate: { directory: `../docs/${id}`, collapsed: true } }],
       })),
     }),
   ],

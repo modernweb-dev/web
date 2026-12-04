@@ -41,7 +41,8 @@ npm start
 
 The docs-only install skips the monorepo’s Git hook setup. A full `npm ci` also installs the site.
 
-The sidebar automatically lists pages under `docs/guides/` and `docs/docs/`. Set a page’s
+The Guides and Docs links in the header switch sections. Each section’s sidebar and
+Previous/Next links are generated from its own directory (`docs/guides/` or `docs/docs/`). Set a page’s
 `sidebar.order` in its frontmatter to place it in the menu and the Previous/Next sequence.
 For example, use `25` to insert a new Test Runner page between Overview (`20`) and CLI and
 Configuration (`30`):

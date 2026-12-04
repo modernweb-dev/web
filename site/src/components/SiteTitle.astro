@@ -1,0 +1,52 @@
+---
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import { sections } from '../sections';
+
+const { id } = Astro.locals.starlightRoute;
+const [activeSection] = id.split('/');
+---
+<div class="brand">
+  <SiteTitle />
+  <nav aria-label="Site sections" class="print:hidden">
+    {sections.map(section => (
+      <a href={`/${section.id}/`} aria-current={section.id === activeSection ? (section.id === id ? 'page' : 'location') : undefined}>
+        {section.label}
+      </a>
+    ))}
+  </nav>
+</div>
+
+<style>
+  .brand, nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .brand {
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  nav a {
+    padding-block: 0.375rem;
+    color: var(--sl-color-text);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+  }
+
+  nav a:hover, nav a[aria-current] {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 29rem) {
+    .brand :global(.site-title span) {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  }
+</style>
