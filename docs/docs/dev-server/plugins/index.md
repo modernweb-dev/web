@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Plugins'
 sidebar:
+  order: 350
   label: 'Plugins'
 ---
 

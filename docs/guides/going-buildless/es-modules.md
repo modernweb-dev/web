@@ -1,6 +1,7 @@
 ---
 title: 'Going Buildless: ES Modules'
 sidebar:
+  order: 50
   label: 'ES Modules'
 ---
 

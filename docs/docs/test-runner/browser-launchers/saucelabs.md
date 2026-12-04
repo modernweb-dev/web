@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Sauce Labs'
 sidebar:
+  order: 200
   label: 'Sauce Labs'
 ---
 

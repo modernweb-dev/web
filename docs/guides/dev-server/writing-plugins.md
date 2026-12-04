@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Writing plugins'
 sidebar:
+  order: 200
   label: 'Writing plugins'
 ---
 

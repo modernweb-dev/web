@@ -1,6 +1,7 @@
 ---
 title: 'Going Buildless: Serving'
 sidebar:
+  order: 30
   label: 'Serving'
 ---
 

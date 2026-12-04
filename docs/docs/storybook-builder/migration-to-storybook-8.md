@@ -1,6 +1,7 @@
 ---
 title: 'Storybook Builder: Migration from Storybook 7 to 8'
 sidebar:
+  order: 620
   label: 'Migration from Storybook 7 to 8'
 ---
 

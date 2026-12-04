@@ -1,6 +1,7 @@
 ---
 title: 'Plugins: Storybook'
 sidebar:
+  order: 420
   label: 'Storybook'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Testing in a CI'
 sidebar:
+  order: 310
   label: 'Testing in a CI'
 ---
 

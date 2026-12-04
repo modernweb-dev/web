@@ -1,6 +1,7 @@
 ---
 title: 'Writing Plugins: Web Sockets'
 sidebar:
+  order: 470
   label: 'Web Sockets'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Writing Plugins: Examples'
 sidebar:
+  order: 450
   label: 'Examples'
 ---
 

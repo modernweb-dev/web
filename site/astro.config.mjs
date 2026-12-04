@@ -3,7 +3,6 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { documentationLinks, liveHtmlExamples } from './markdown.mjs';
-import sidebar from './sidebar.json' with { type: 'json' };
 
 export default defineConfig({
   site: 'https://modern-web.dev',
@@ -50,7 +49,12 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
       },
       customCss: ['./src/site.css'],
-      sidebar,
+      routeMiddleware: './src/sidebar.ts',
+      sidebar: ['Guides', 'Docs'].map(label => ({
+        label,
+        collapsed: true,
+        items: [{ autogenerate: { directory: `../docs/${label.toLowerCase()}`, collapsed: true } }],
+      })),
     }),
   ],
 });

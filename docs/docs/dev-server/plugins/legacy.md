@@ -1,6 +1,7 @@
 ---
 title: 'Plugins: Legacy'
 sidebar:
+  order: 400
   label: 'Legacy'
 ---
 

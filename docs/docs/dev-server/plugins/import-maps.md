@@ -1,6 +1,7 @@
 ---
 title: 'Plugins: Import Maps'
 sidebar:
+  order: 390
   label: 'Import Maps'
 ---
 

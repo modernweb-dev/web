@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Commands'
 sidebar:
+  order: 230
   label: 'Commands'
 ---
 

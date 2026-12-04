@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Watch and Debug'
 sidebar:
+  order: 80
   label: 'Watch and Debug'
 ---
 

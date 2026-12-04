@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Selenium'
 sidebar:
+  order: 180
   label: 'Selenium'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Browserstack'
 sidebar:
+  order: 190
   label: 'Browserstack'
 ---
 

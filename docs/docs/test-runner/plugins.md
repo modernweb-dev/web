@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Plugins'
 sidebar:
+  order: 240
   label: 'Plugins'
 ---
 

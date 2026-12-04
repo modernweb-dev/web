@@ -1,6 +1,7 @@
 ---
 title: 'Building: Rollup Plugin Polyfills Loader'
 sidebar:
+  order: 550
   label: 'Rollup Plugin Polyfills Loader'
 ---
 

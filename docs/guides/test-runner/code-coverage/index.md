@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Code Coverage'
 sidebar:
+  order: 110
   label: 'Code Coverage'
 ---
 

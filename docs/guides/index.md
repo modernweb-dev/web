@@ -1,5 +1,7 @@
 ---
 title: 'Learning Modern Web'
+sidebar:
+  order: 0
 ---
 
 In this section, we help you become confident in building for the modern web.

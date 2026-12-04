@@ -41,9 +41,22 @@ npm start
 
 The docs-only install skips the monorepo’s Git hook setup. A full `npm ci` also installs the site.
 
-Edit pages under `docs/`. Use Starlight frontmatter for page titles. For a new guide or reference
-page, insert its slug in the appropriate `items` array in `site/sidebar.json`. Array order sets
-the sidebar and Previous/Next order. Standalone pages can be published without a sidebar entry.
+The sidebar automatically lists pages under `docs/guides/` and `docs/docs/`. Set a page’s
+`sidebar.order` in its frontmatter to place it in the menu and the Previous/Next sequence.
+For example, use `25` to insert a new Test Runner page between Overview (`20`) and CLI and
+Configuration (`30`):
+
+```yaml
+---
+title: My Test Runner guide
+sidebar:
+  order: 25
+---
+```
+
+Starlight sorts lower numbers first and gives each folder the weight of its lowest-ordered page.
+Choose a number near the other pages in that folder. Pages without a weight follow the ordered
+entries at their level. Blog and Discover pages are outside the two navigation directories.
 
 Relative Markdown links work in both GitHub and the built site. The CSS guide
 uses an `html live` fence to render an example and its source.

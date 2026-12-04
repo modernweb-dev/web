@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Overview'
 sidebar:
+  order: 140
   label: 'Overview'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Plugins: Rollup'
 sidebar:
+  order: 380
   label: 'Rollup'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Writing Tests: JS Tests'
 sidebar:
+  order: 50
   label: 'JS Tests'
 ---
 

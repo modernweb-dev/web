@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Browser support'
 sidebar:
+  order: 220
   label: 'Browser support'
 ---
 

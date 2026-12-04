@@ -1,6 +1,7 @@
 ---
 title: 'Going Buildless: CSS'
 sidebar:
+  order: 40
   label: 'CSS'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Playwright'
 sidebar:
+  order: 170
   label: 'Playwright'
 ---
 

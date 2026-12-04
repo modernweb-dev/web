@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: CLI and Configuration'
 sidebar:
+  order: 340
   label: 'CLI and Configuration'
 ---
 

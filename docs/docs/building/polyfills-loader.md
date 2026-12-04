@@ -1,6 +1,7 @@
 ---
 title: 'Building: Polyfills loader'
 sidebar:
+  order: 560
   label: 'Polyfills loader'
 ---
 

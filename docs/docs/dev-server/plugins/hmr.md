@@ -1,6 +1,7 @@
 ---
 title: 'Plugins: Hot Module Replacement'
 sidebar:
+  order: 410
   label: 'Hot Module Replacement'
 ---
 

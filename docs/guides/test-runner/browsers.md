@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Browsers'
 sidebar:
+  order: 90
   label: 'Browsers'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Writing Tests: Helper Libraries'
 sidebar:
+  order: 70
   label: 'Helper Libraries'
 ---
 

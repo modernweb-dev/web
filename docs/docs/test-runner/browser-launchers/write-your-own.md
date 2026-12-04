@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Write Your Own'
 sidebar:
+  order: 220
   label: 'Write Your Own'
 ---
 

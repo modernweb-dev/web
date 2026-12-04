@@ -1,6 +1,7 @@
 ---
 title: 'Writing Plugins: Hooks'
 sidebar:
+  order: 460
   label: 'Hooks'
 ---
 

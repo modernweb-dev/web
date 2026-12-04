@@ -1,5 +1,7 @@
 ---
 title: 'Test Runner'
+sidebar:
+  order: 60
 ---
 
 - [Getting Started](getting-started.md)

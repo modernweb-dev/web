@@ -1,5 +1,7 @@
 ---
 title: 'Building'
+sidebar:
+  order: 500
 ---
 
 - [Overview](overview.md)

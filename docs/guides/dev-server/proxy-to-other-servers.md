@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Proxy to other servers'
 sidebar:
+  order: 170
   label: 'Proxy to other servers'
 ---
 

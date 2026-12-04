@@ -1,6 +1,7 @@
 ---
 title: 'Building: Rollup Plugin Import Meta Assets'
 sidebar:
+  order: 530
   label: 'Rollup Plugin Import Meta Assets'
 ---
 

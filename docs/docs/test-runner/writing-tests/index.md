@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Writing Tests'
 sidebar:
+  order: 40
   label: 'Writing Tests'
 ---
 

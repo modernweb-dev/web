@@ -1,6 +1,7 @@
 ---
 title: 'Going Buildless: Getting Started'
 sidebar:
+  order: 20
   label: 'Getting Started'
 ---
 

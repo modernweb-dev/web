@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Using plugins'
 sidebar:
+  order: 180
   label: 'Using plugins'
 ---
 

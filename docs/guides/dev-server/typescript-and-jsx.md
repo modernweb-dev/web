@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: TypeScript and JSX'
 sidebar:
+  order: 190
   label: 'TypeScript and JSX'
 ---
 

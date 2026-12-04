@@ -1,6 +1,7 @@
 ---
 title: 'Building: Overview'
 sidebar:
+  order: 510
   label: 'Overview'
 ---
 

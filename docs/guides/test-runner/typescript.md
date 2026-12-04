@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Testing TypeScript'
 sidebar:
+  order: 130
   label: 'Testing TypeScript'
 ---
 

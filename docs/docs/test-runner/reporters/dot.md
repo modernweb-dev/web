@@ -1,6 +1,7 @@
 ---
 title: 'Reporters: Dot'
 sidebar:
+  order: 300
   label: 'Dot'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Getting Started'
 sidebar:
+  order: 70
   label: 'Getting Started'
 ---
 

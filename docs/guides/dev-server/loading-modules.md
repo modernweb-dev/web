@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Loading modules'
 sidebar:
+  order: 160
   label: 'Loading modules'
 ---
 

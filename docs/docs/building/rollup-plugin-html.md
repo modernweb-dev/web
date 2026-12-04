@@ -1,6 +1,7 @@
 ---
 title: 'Building: Rollup Plugin HTML'
 sidebar:
+  order: 520
   label: 'Rollup Plugin HTML'
 ---
 

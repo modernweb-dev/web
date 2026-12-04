@@ -1,6 +1,7 @@
 ---
 title: 'Reporters: Write Your Own'
 sidebar:
+  order: 290
   label: 'Write Your Own'
 ---
 

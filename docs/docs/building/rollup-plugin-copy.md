@@ -1,6 +1,7 @@
 ---
 title: 'Building: Rollup Plugin Copy'
 sidebar:
+  order: 540
   label: 'Rollup Plugin Copy'
 ---
 

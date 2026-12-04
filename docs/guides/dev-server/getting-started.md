@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Getting Started'
 sidebar:
+  order: 150
   label: 'Getting Started'
 ---
 

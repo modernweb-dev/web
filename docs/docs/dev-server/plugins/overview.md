@@ -1,6 +1,7 @@
 ---
 title: 'Plugins: Overview'
 sidebar:
+  order: 360
   label: 'Overview'
 ---
 

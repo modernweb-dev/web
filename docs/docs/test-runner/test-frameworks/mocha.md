@@ -1,6 +1,7 @@
 ---
 title: 'Test Frameworks: Mocha'
 sidebar:
+  order: 110
   label: 'Mocha'
 ---
 

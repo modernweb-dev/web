@@ -1,5 +1,7 @@
 ---
 title: 'Dev Server'
+sidebar:
+  order: 140
 ---
 
 - [Getting Started](getting-started.md)

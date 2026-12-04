@@ -1,5 +1,7 @@
 ---
 title: 'Going Buildless'
+sidebar:
+  order: 10
 ---
 
 - [Getting Started](getting-started.md)

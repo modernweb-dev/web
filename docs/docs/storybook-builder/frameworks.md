@@ -1,6 +1,7 @@
 ---
 title: 'Storybook Builder: Frameworks'
 sidebar:
+  order: 600
   label: 'Frameworks'
 ---
 

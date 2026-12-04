@@ -1,6 +1,7 @@
 ---
 title: 'Reporters: Summary'
 sidebar:
+  order: 280
   label: 'Summary'
 ---
 

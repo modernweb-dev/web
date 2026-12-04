@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Puppeteer'
 sidebar:
+  order: 160
   label: 'Puppeteer'
 ---
 

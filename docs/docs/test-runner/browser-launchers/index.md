@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Browser Launchers'
 sidebar:
+  order: 130
   label: 'Browser Launchers'
 ---
 

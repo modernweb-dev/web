@@ -1,6 +1,7 @@
 ---
 title: 'Storybook Builder: Configuration'
 sidebar:
+  order: 590
   label: 'Configuration'
 ---
 

@@ -1,6 +1,7 @@
 ---
 title: 'Browser Launchers: Chrome'
 sidebar:
+  order: 150
   label: 'Chrome'
 ---
 

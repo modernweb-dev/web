@@ -1,6 +1,7 @@
 ---
 title: 'Writing Tests: HTML Tests'
 sidebar:
+  order: 60
   label: 'HTML Tests'
 ---
 

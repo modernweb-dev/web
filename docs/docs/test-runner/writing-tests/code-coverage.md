@@ -1,6 +1,7 @@
 ---
 title: 'Writing Tests: Code Coverage'
 sidebar:
+  order: 80
   label: 'Code Coverage'
 ---
 

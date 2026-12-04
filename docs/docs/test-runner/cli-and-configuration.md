@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: CLI and Configuration'
 sidebar:
+  order: 30
   label: 'CLI and Configuration'
 ---
 

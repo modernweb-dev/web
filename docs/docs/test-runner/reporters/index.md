@@ -1,6 +1,7 @@
 ---
 title: 'Test Runner: Reporters'
 sidebar:
+  order: 250
   label: 'Reporters'
 ---
 

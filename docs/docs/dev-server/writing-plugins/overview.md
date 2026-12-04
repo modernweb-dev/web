@@ -1,6 +1,7 @@
 ---
 title: 'Writing Plugins: Overview'
 sidebar:
+  order: 440
   label: 'Overview'
 ---
 

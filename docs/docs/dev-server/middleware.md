@@ -1,6 +1,7 @@
 ---
 title: 'Dev Server: Middleware'
 sidebar:
+  order: 480
   label: 'Middleware'
 ---
 

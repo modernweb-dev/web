@@ -1,6 +1,7 @@
 ---
 title: 'Plugins: Esbuild'
 sidebar:
+  order: 370
   label: 'Esbuild'
 ---
 

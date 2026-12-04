@@ -1,6 +1,7 @@
 ---
 title: 'Web Storybook Builder'
 sidebar:
+  order: 580
   label: 'Overview'
 ---
 
