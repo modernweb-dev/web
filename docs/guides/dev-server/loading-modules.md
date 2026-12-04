@@ -1,4 +1,9 @@
-# Dev Server >> Loading modules ||20
+---
+title: 'Dev Server: Loading modules'
+sidebar:
+  order: 160
+  label: 'Loading modules'
+---
 
 In the previous guide, we learned how to install the dev server and create a simple webpage. In this section, we will learn how to load javascript modules.
 

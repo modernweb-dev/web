@@ -1,0 +1,133 @@
+---
+const { entry, headings, toc } = Astro.locals.starlightRoute;
+const sections = toc
+  ? headings.filter(({ depth }) => depth >= toc.minHeadingLevel && depth <= toc.maxHeadingLevel)
+  : [];
+---
+{sections.length > 0 && (
+  <nav class="page-sections" aria-label="Sections on this page">
+    <a class="section-page" href="#_top">{entry.data.title}</a>
+    <ul>
+      {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+    </ul>
+  </nav>
+)}
+
+<script>
+  const sidebar = document.getElementById('starlight__sidebar');
+  const sections = sidebar?.querySelector<HTMLElement>('.page-sections');
+  const currentPage = sidebar?.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
+
+  if (sections && sidebar) {
+    // Keep Starlight's sidebar tree stable so it can restore open groups between pages.
+    if (currentPage) {
+      currentPage.after(sections);
+      sections.querySelector('.section-page')?.remove();
+    }
+
+    const entries = Array.from(sections.querySelectorAll<HTMLAnchorElement>('li a')).flatMap(link => {
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      return heading ? [{ link, heading }] : [];
+    });
+    let active: HTMLAnchorElement | undefined;
+
+    function revealActive() {
+      if (!active || !sidebar || !active.getClientRects().length) return;
+      const item = active.getBoundingClientRect();
+      const pane = sidebar.getBoundingClientRect();
+      if (item.top < pane.top) sidebar.scrollTop += item.top - pane.top;
+      else if (item.bottom > pane.bottom) sidebar.scrollTop += item.bottom - pane.bottom;
+    }
+
+    function updateSection() {
+      const root = document.documentElement;
+      const maxScroll = Math.max(0, root.scrollHeight - root.clientHeight);
+      const inset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+      const readingLine = Math.max(inset, root.clientHeight / 3);
+      const atEnd = maxScroll > 0 && window.scrollY >= maxScroll - 1;
+      let selected = atEnd ? entries.at(-1) : entries.findLast(({ heading }) =>
+        heading.getBoundingClientRect().top <= readingLine
+      );
+
+      // Several short sections can share the same scroll destination near the footer.
+      // An explicit fragment identifies which one the reader chose at that position.
+      const target = entries.find(({ link }) => link.hash === location.hash);
+      if (target) {
+        const top = window.scrollY + target.heading.getBoundingClientRect().top;
+        const destination = Math.min(maxScroll, Math.max(0, top - inset));
+        if (Math.abs(window.scrollY - destination) < 2) selected = target;
+      }
+      if (active === selected?.link) return;
+      active?.removeAttribute('aria-current');
+      active = selected?.link;
+      active?.setAttribute('aria-current', 'location');
+      revealActive();
+    }
+
+    let frame = 0;
+    function scheduleUpdate() {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        updateSection();
+      });
+    }
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    sidebar.addEventListener('toggle', revealActive);
+    scheduleUpdate();
+
+    sections.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      if (!link || !sidebar.matches(':popover-open')) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!heading) return;
+      sidebar.addEventListener('toggle', () => {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView();
+        scheduleUpdate();
+      }, { once: true });
+      sidebar.hidePopover();
+    });
+  }
+</script>
+
+<style>
+  .page-sections {
+    margin: 0.125rem 0 0.375rem 1rem;
+    padding-inline-start: 0.375rem;
+    border-inline-start: 1px solid var(--sl-color-hairline);
+  }
+  .section-page {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  .page-sections ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .page-sections li a {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    border-radius: 0.25rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .page-sections a:is(:hover, :focus-visible) {
+    color: var(--sl-color-text-accent);
+  }
+  .page-sections a[aria-current='location'] {
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent-high);
+    box-shadow: inset 3px 0 var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+</style>

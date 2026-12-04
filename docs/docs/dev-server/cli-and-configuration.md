@@ -1,4 +1,9 @@
-# Dev Server >> CLI and Configuration ||2
+---
+title: 'Dev Server: CLI and Configuration'
+sidebar:
+  order: 340
+  label: 'CLI and Configuration'
+---
 
 The dev server can be configured using CLI flags, or with a configuration file.
 

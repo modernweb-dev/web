@@ -1,4 +1,9 @@
-# Dev Server >> Proxy to other servers ||30
+---
+title: 'Dev Server: Proxy to other servers'
+sidebar:
+  order: 170
+  label: 'Proxy to other servers'
+---
 
 When running the dev server you may want to redirect some requests from the browser to another server, for example, an API. This could be a server on your localhost or an external address.
 

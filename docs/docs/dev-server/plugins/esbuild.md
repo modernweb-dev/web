@@ -1,4 +1,9 @@
-# Dev Server >> Plugins >> Esbuild ||3
+---
+title: 'Plugins: Esbuild'
+sidebar:
+  order: 370
+  label: 'Esbuild'
+---
 
 Plugin for using [esbuild](https://github.com/evanw/esbuild) in Web Dev Server and Web Test Runner. [esbuild](https://github.com/evanw/esbuild) is a blazing fast build tool.
 

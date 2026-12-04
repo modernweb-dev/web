@@ -1,4 +1,9 @@
-# Test Runner >> Browser Launchers >> Sauce Labs ||70
+---
+title: 'Browser Launchers: Sauce Labs'
+sidebar:
+  order: 200
+  label: 'Sauce Labs'
+---
 
 Browser launchers for web test runner to run tests remotely on [Sauce Labs](https://saucelabs.com/).
 

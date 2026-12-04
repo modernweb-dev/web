@@ -1,4 +1,9 @@
-# Storybook Builder >> Migration to Storybook 7 ||6
+---
+title: 'Storybook Builder: Migration to Storybook 7'
+sidebar:
+  order: 630
+  label: 'Migration to Storybook 7'
+---
 
 This guide explains how to migrate from [`@web/dev-server-storybook` plugin](../dev-server/plugins/storybook.md) (that used opinionated Storybook 6 bundle `@web/storybook-prebuilt`) to Storybook 7 and new `@web/storybook-builder`.
 

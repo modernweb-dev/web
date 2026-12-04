@@ -1,0 +1,117 @@
+---
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
+import { sections } from '../sections';
+
+const { id } = Astro.locals.starlightRoute;
+const [activeSection] = id.split('/');
+---
+<div class="site-header">
+  <div class="brand"><SiteTitle /></div>
+  <div class="search print:hidden"><Search /></div>
+  <nav aria-label="Site sections" class="print:hidden">
+    {sections.map(section => (
+      <a href={`/${section.id}/`} aria-current={section.id === activeSection ? (section.id === id ? 'page' : 'location') : undefined}>
+        {section.label}
+      </a>
+    ))}
+  </nav>
+  <div class="utilities sl-hidden md:sl-flex print:hidden">
+    <SocialIcons />
+    <ThemeSelect />
+    <LanguageSelect />
+  </div>
+</div>
+
+<style>
+  .site-header, nav, .utilities {
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .site-header, nav, .search, .brand {
+    display: flex;
+  }
+
+  .site-header {
+    height: 100%;
+  }
+
+  .search {
+    margin-inline-start: auto;
+  }
+
+  .utilities :global(starlight-theme-select) {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .utilities::before, .utilities :global(starlight-theme-select)::before {
+    content: '';
+    height: 2rem;
+    border-inline-start: 1px solid var(--sl-color-gray-5);
+  }
+
+  nav a {
+    padding-block: 0.375rem;
+    color: var(--sl-color-text);
+    font-size: var(--sl-text-sm);
+    text-decoration: none;
+  }
+
+  nav a:hover, nav a[aria-current] {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  @media (max-width: 29rem) {
+    .site-header :global(.site-title span) {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  }
+
+  @media (width < 50rem) {
+    /* Keep the same space Starlight reserves for the mobile sidebar toggle. */
+    :global(html:not([data-has-sidebar])) .site-header {
+      padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-menu-button-size));
+    }
+  }
+
+  @media (min-width: 50rem) {
+    .site-header {
+      --column-inset: calc(var(--sl-sidebar-width) + var(--sl-content-pad-x) - var(--sl-nav-pad-x));
+      --article-start: var(--column-inset);
+      display: grid;
+      grid-template-columns: minmax(max-content, calc(var(--article-start) - 1rem)) minmax(0, 1fr) auto auto;
+    }
+
+    .brand {
+      width: var(--sl-sidebar-width);
+      margin-inline-start: calc(-1 * var(--sl-nav-pad-x));
+      padding-inline: var(--sl-nav-pad-x);
+    }
+
+    .search {
+      margin: 0;
+      max-width: 19rem;
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .site-header {
+      --article-start: max(
+        var(--column-inset),
+        calc((100% + var(--sl-sidebar-width) - var(--docs-content-width)) / 2)
+      );
+    }
+  }
+</style>

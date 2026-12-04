@@ -1,4 +1,9 @@
-# Storybook Builder >> Configuration ||2
+---
+title: 'Storybook Builder: Configuration'
+sidebar:
+  order: 590
+  label: 'Configuration'
+---
 
 `@web/storybook-builder` aims at compatibility with standard Storybook features, e.g. configuration of preview (`.storybook/preview.js`), official addons, etc.
 You can follow the [official Storybook docs](https://storybook.js.org/) for the general setup and configuration options.

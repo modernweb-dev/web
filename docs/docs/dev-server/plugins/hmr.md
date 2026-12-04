@@ -1,4 +1,9 @@
-# Dev Server >> Plugins >> Hot Module Replacement ||7
+---
+title: 'Plugins: Hot Module Replacement'
+sidebar:
+  order: 410
+  label: 'Hot Module Replacement'
+---
 
 Plugin for introducing HMR (hot module replacement) support.
 

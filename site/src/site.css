@@ -1,0 +1,244 @@
+:root {
+  --docs-content-width: 45rem;
+  --sl-color-accent-high: #cee5f6;
+  --sl-color-accent: #3f93ce;
+  --sl-color-accent-low: #1d3557;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-high: #1d3557;
+  --sl-color-accent: #235f8a;
+  --sl-color-accent-low: #cee5f6;
+}
+.live-example {
+  padding: 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+}
+
+.home-features > h2,
+.home-features > .sl-heading-wrapper,
+.home-support {
+  text-align: center;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.feature-grid article {
+  --tile-color: var(--sl-color-blue-high);
+  --tile-tint: var(--sl-color-blue-low);
+  margin: 0;
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.875rem;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--tile-tint) 26%, var(--sl-color-bg)),
+    var(--sl-color-bg) 75%
+  );
+}
+
+.feature-grid article:nth-child(2) {
+  --tile-color: var(--sl-color-purple-high);
+  --tile-tint: var(--sl-color-purple-low);
+}
+
+.feature-grid article:nth-child(3) {
+  --tile-color: var(--sl-color-green-high);
+  --tile-tint: var(--sl-color-green-low);
+}
+
+.feature-grid article > svg {
+  box-sizing: content-box;
+  padding: 0.625rem;
+  border-radius: 0.65rem;
+  background: var(--tile-tint);
+  color: var(--tile-color);
+}
+
+.feature-grid h3 {
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+
+.feature-grid article > :is(h3, .sl-heading-wrapper) {
+  margin-top: 1.25rem;
+}
+
+.feature-grid article > p {
+  margin-top: 0.75rem;
+}
+
+.home-support {
+  margin-block: clamp(3.5rem, 7vw, 6rem) 2rem;
+}
+
+.home-support h2 {
+  text-wrap: balance;
+}
+
+.sponsors {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 1.5rem;
+  max-width: 35rem;
+  margin: 2.5rem auto;
+}
+
+.sponsors > div,
+.sponsors p,
+.backers > a,
+.backers img {
+  margin: 0;
+}
+
+.sponsors a {
+  display: grid;
+  place-items: center;
+  height: 6rem;
+  padding-inline: 0.5rem;
+}
+
+.sponsors img {
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+}
+
+.sponsors p {
+  margin-top: 0.75rem;
+}
+
+.backers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 52rem;
+  margin-inline: auto;
+  row-gap: 0.25rem;
+}
+
+.backers > a {
+  position: relative;
+  margin-inline: -0.3rem;
+  border-radius: 50%;
+}
+
+.backers img {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--sl-color-bg);
+  border-radius: inherit;
+  background: var(--sl-color-gray-6);
+  object-fit: cover;
+}
+
+.backers > a:is(:hover, :focus-visible) {
+  z-index: 1;
+  outline: 2px solid var(--sl-color-text-accent);
+}
+
+.contribute {
+  margin-top: 1.25rem;
+}
+
+.site-footer {
+  position: relative;
+  background: #1d3557;
+  color: #fff;
+  padding: clamp(2.5rem, 5vw, 4rem) var(--sl-content-pad-x);
+}
+
+.site-footer nav {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.site-footer h2 {
+  font-size: 1.125rem;
+  color: inherit;
+}
+
+.site-footer ul {
+  margin: 0.625rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  display: inline-block;
+  padding-block: 0.2rem;
+  color: #dce8f6;
+  text-decoration: none;
+}
+
+.site-footer a:is(:hover, :focus-visible) {
+  color: white;
+  text-decoration: underline;
+}
+
+@media (min-width: 36rem) {
+  .site-footer nav {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .site-footer section {
+    justify-self: center;
+  }
+}
+
+@media (min-width: 50rem) {
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+html[data-has-sidebar] {
+  --sl-content-width: var(--docs-content-width);
+  --sl-mobile-toc-height: 0rem;
+}
+
+/* Nested group labels follow the typography of the page links beside them. */
+.top-level ul .group-label .large {
+  font-size: inherit;
+  font-weight: normal;
+  color: var(--sl-color-gray-2);
+}
+
+html[data-has-sidebar] main {
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.125rem;
+  --sl-text-h5: 1rem;
+}
+
+html[data-has-sidebar] .sl-markdown-content {
+  line-height: 1.5;
+}
+
+@media (min-width: 50rem) {
+  .top-level ul .group-label .large {
+    font-size: var(--sl-text-sm);
+  }
+
+  html[data-has-sidebar] .sl-markdown-content {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+}
+
+html[data-has-sidebar] .pagination-links a {
+  padding: 0.75rem 1rem;
+  font-size: var(--sl-text-sm);
+  line-height: 1.4;
+}
+
+html[data-has-sidebar] .pagination-links .link-title {
+  font-size: var(--sl-text-xl);
+}

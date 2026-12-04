@@ -1,9 +1,7 @@
 ---
-eleventyNavigation:
-  key: Family
+title: 'About Modern Web'
+tableOfContents: false
 ---
-
-# About Modern Web
 
 > Our goal is to provide developers with the guides and tools they need to build for the modern web. We aim to work closely with the browser and avoid complex abstractions.
 

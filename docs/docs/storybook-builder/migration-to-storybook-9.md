@@ -1,4 +1,9 @@
-# Storybook Builder >> Migration from Storybook 8 to 9 ||4
+---
+title: 'Storybook Builder: Migration from Storybook 8 to 9'
+sidebar:
+  order: 610
+  label: 'Migration from Storybook 8 to 9'
+---
 
 ## Update dependencies
 

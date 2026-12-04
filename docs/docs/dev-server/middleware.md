@@ -1,4 +1,9 @@
-# Dev Server >> Middleware ||5
+---
+title: 'Dev Server: Middleware'
+sidebar:
+  order: 480
+  label: 'Middleware'
+---
 
 You can add your own middleware to the dev server using the `middleware` property. The middleware should be a standard koa middleware. [Read more about koa here.](https://koajs.com/)
 

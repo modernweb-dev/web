@@ -13,7 +13,7 @@
     "build": "npm run build:clean && tsc --build",
     "build:clean": "node scripts/rimraf.mjs packages/*/tsconfig.tsbuildinfo && node scripts/rimraf.mjs packages/*/dist",
     "build:production": "node scripts/workspaces-scripts-bin.mjs build:production",
-    "build:site": "npm run build && rocket build",
+    "build:site": "npm run build --workspace @web/site",
     "build:watch": "npm run build:clean && tsc --build --watch",
     "dev-to-git": "dev-to-git",
     "format": "npm run format:eslint && npm run format:prettier",
@@ -28,9 +28,9 @@
     "release": "changeset publish && npm run format",
     "release:enter-pre": "[ ! -f .changeset/pre.json ] && npx changeset pre enter next || echo 'Already in pre mode'",
     "review-content": "alex 'docs/**/*.md'",
-    "search": "rocket search",
-    "start": "rocket start",
-    "start:build": "node packages/dev-server/dist/bin.js --root-dir _site --open",
+    "search": "npm run build:site",
+    "start": "npm run dev --workspace @web/site",
+    "start:build": "npm run preview --workspace @web/site",
     "test": "npm run test:node && npm run test:browser && npm run test:storybook-builder",
     "test:browser": "npm run test:browser --workspaces --if-present",
     "test:node": "npm run test:node --workspaces --if-present",
@@ -40,13 +40,6 @@
     "update-dependency": "node scripts/update-dependency.js",
     "update:mjs-dts-entrypoints": "node scripts/generate-mjs-dts-entrypoints.mjs && npm run format",
     "update:tsconfigs": "node scripts/generate-ts-configs.mjs"
-  },
-  "dependencies": {
-    "@rocket/blog": "^0.4.0",
-    "@rocket/cli": "^0.10.1",
-    "@rocket/core": "^0.1.2",
-    "@rocket/launch": "^0.6.0",
-    "@rocket/search": "^0.6.0"
   },
   "devDependencies": {
     "@changesets/cli": "^2.31.0",
@@ -88,17 +81,6 @@
       "prettier --write --ignore-path .eslintignore"
     ]
   },
-  "overrides": {
-    "@lion/accordion": "^0.11.1",
-    "@lion/combobox": "^0.11.1",
-    "@lion/core": "^0.24.0",
-    "@lion/form-core": "^0.18.3",
-    "@lion/overlays": "^0.33.2",
-    "@mdjs/core": "^0.9.0",
-    "@mdjs/mdjs-preview": "^0.5.5",
-    "@rocket/drawer": "^0.1.4",
-    "sharp": "^0.30.7"
-  },
   "wireit": {
     "types": {
       "dependencies": [
@@ -108,6 +90,7 @@
   },
   "workspaces": [
     "packages/*",
-    "integration/*"
+    "integration/*",
+    "site"
   ]
 }

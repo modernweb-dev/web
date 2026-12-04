@@ -1,4 +1,9 @@
-# Going Buildless >> ES Modules ||60
+---
+title: 'Going Buildless: ES Modules'
+sidebar:
+  order: 50
+  label: 'ES Modules'
+---
 
 All modern browsers support standard es modules. These are javascript files using `import` and `export` statements:
 

@@ -1,4 +1,9 @@
-# Dev Server >> Writing plugins ||60
+---
+title: 'Dev Server: Writing plugins'
+sidebar:
+  order: 200
+  label: 'Writing plugins'
+---
 
 Plugins are objects with lifecycle hooks called by Web Dev Server and Web Test Runner as it serves files to the browser. They can be used to serve virtual files, transform files, or resolve module imports.
 

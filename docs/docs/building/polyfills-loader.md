@@ -1,4 +1,9 @@
-# Building >> Polyfills loader ||60
+---
+title: 'Building: Polyfills loader'
+sidebar:
+  order: 560
+  label: 'Polyfills loader'
+---
 
 The polyfills loader makes it easy to manage loading polyfills and/or serving different versions of your application based on browser support. It generates a script that loads the necessary polyfills and the appropriate version of the application through on runtime feature detection.
 

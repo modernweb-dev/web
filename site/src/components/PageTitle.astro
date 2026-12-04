@@ -1,0 +1,6 @@
+---
+import DefaultTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { slug } from 'github-slugger';
+const { title } = Astro.locals.starlightRoute.entry.data;
+---
+<div id={slug(title)}><DefaultTitle /></div>

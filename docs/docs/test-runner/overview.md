@@ -1,12 +1,9 @@
 ---
-eleventyNavigation:
-  key: Test Runner >> Overview
-  title: Overview
-  parent: Test Runner
-  order: 1
+title: 'Web Test Runner'
+sidebar:
+  order: 20
+  label: 'Overview'
 ---
-
-# Web Test Runner
 
 Test runner for web applications.
 

@@ -1,4 +1,9 @@
-# Dev Server >> Writing Plugins >> Overview ||1
+---
+title: 'Writing Plugins: Overview'
+sidebar:
+  order: 440
+  label: 'Overview'
+---
 
 Plugins are objects with lifecycle hooks called by the dev server or test runner as it serves files to the browser. They can be used to serve virtual files, transform files, or resolve module imports.
 

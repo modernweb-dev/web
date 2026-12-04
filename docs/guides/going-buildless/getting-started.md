@@ -1,4 +1,9 @@
-# Going Buildless >> Getting Started ||5
+---
+title: 'Going Buildless: Getting Started'
+sidebar:
+  order: 20
+  label: 'Getting Started'
+---
 
 At Modern Web, it is our goal to help developers discover buildless workflows, by working closely with the browser rather than lots of complex tooling and abstractions. In this section, we've gathered several tips, tricks, and alternatives to help you discover the browsers native capabilities, and to go buildless.
 
