@@ -79,15 +79,22 @@ const [activeSection] = id.split('/');
     }
   }
 
+  @media (width < 50rem) {
+    /* Keep the same space Starlight reserves for the mobile sidebar toggle. */
+    :global(html:not([data-has-sidebar])) .site-header {
+      padding-inline-end: calc(var(--sl-nav-gap) + var(--sl-menu-button-size));
+    }
+  }
+
   @media (min-width: 50rem) {
     .site-header {
-      --column-inset: calc(var(--sl-content-inline-start, 0px) + var(--sl-content-pad-x) - var(--sl-nav-pad-x));
+      --column-inset: calc(var(--sl-sidebar-width) + var(--sl-content-pad-x) - var(--sl-nav-pad-x));
       --article-start: var(--column-inset);
       display: grid;
       grid-template-columns: minmax(max-content, calc(var(--article-start) - 1rem)) minmax(0, 1fr) auto auto;
     }
 
-    :global([data-has-sidebar]) .brand {
+    .brand {
       width: var(--sl-sidebar-width);
       margin-inline-start: calc(-1 * var(--sl-nav-pad-x));
       padding-inline: var(--sl-nav-pad-x);
@@ -103,7 +110,7 @@ const [activeSection] = id.split('/');
     .site-header {
       --article-start: max(
         var(--column-inset),
-        calc((100% + var(--sl-content-inline-start, 0px) - var(--sl-content-width)) / 2)
+        calc((100% + var(--sl-sidebar-width) - var(--docs-content-width)) / 2)
       );
     }
   }

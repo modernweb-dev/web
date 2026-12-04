@@ -1,4 +1,5 @@
 :root {
+  --docs-content-width: 45rem;
   --sl-color-accent-high: #cee5f6;
   --sl-color-accent: #3f93ce;
   --sl-color-accent-low: #1d3557;
@@ -198,6 +199,7 @@
 }
 
 html[data-has-sidebar] {
+  --sl-content-width: var(--docs-content-width);
   --sl-mobile-toc-height: 0rem;
 }
 
