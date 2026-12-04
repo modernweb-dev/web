@@ -45,7 +45,7 @@ export default defineConfig({
       ],
       tableOfContents: { maxHeadingLevel: 2 },
       components: {
-        SiteTitle: './src/components/SiteTitle.astro',
+        Header: './src/components/Header.astro',
         TwoColumnContent: './src/components/ArticleLayout.astro',
         PageFrame: './src/components/PageFrame.astro',
         PageTitle: './src/components/PageTitle.astro',
