@@ -196,3 +196,26 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+html[data-has-sidebar] {
+  --sl-mobile-toc-height: 0rem;
+}
+
+html[data-has-sidebar] main {
+  --sl-text-h1: 2rem;
+  --sl-text-h2: 1.5rem;
+  --sl-text-h3: 1.25rem;
+  --sl-text-h4: 1.125rem;
+  --sl-text-h5: 1rem;
+}
+
+html[data-has-sidebar] .sl-markdown-content {
+  line-height: 1.5;
+}
+
+@media (min-width: 50rem) {
+  html[data-has-sidebar] .sl-markdown-content {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+}

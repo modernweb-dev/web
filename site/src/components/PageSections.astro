@@ -1,0 +1,70 @@
+---
+import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+
+const { entry, headings, toc } = Astro.locals.starlightRoute;
+const hasSections = toc && headings.some(
+  ({ depth }) => depth >= toc.minHeadingLevel && depth <= toc.maxHeadingLevel,
+);
+---
+{hasSections && (
+  <div class="page-sections">
+    <a class="section-page" href="#_top">{entry.data.title}</a>
+    <TableOfContents />
+  </div>
+)}
+
+<script>
+  const sidebar = document.getElementById('starlight__sidebar');
+  const sections = sidebar?.querySelector<HTMLElement>('.page-sections');
+  const currentPage = sidebar?.querySelector<HTMLAnchorElement>('a[aria-current="page"]');
+
+  if (sections && sidebar) {
+    // Keep Starlight's sidebar tree stable so it can restore open groups between pages.
+    if (currentPage) {
+      currentPage.after(sections);
+      sections.querySelector('.section-page')?.remove();
+    }
+
+    sections.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      if (!link || !sidebar.matches(':popover-open')) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!heading) return;
+      sidebar.addEventListener('toggle', () => {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+        heading.scrollIntoView();
+      }, { once: true });
+      sidebar.hidePopover();
+    });
+  }
+</script>
+
+<style>
+  .page-sections {
+    margin: 0.125rem 0 0.375rem 1rem;
+    padding-inline-start: 0.375rem;
+    border-inline-start: 1px solid var(--sl-color-hairline);
+  }
+  .section-page {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+  .page-sections :global(starlight-toc h2),
+  .page-sections :global(a[href='#_top']:not(.section-page)) {
+    display: none;
+  }
+  .page-sections :global(starlight-toc a) {
+    display: block;
+    padding: 0.3rem 0.5rem;
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-xs);
+    line-height: 1.4;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .page-sections :global(starlight-toc a:is(:hover, :focus-visible, [aria-current='true'])) {
+    color: var(--sl-color-text-accent);
+  }
+</style>
