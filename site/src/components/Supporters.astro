@@ -29,19 +29,31 @@ try {
   console.warn('Could not load Open Collective backers.', error);
 }
 ---
-<h2>Modern Web is <a href="https://opencollective.com/modern-web">supported</a> by</h2>
-<div class="sponsors">
-  <div><a href="https://divriots.com/">
-    <img class="light:sl-hidden" src={divriotsDark} alt="Divriots" width="240" />
-    <img class="dark:sl-hidden" src={divriotsLight} alt="Divriots" width="240" />
-  </a><p><strong>Silver</strong> Sponsor</p></div>
-  <div><a href="https://google.com/chrome">
-    <img src={chrome} alt="Chrome’s Web Framework &amp; Tools Performance Fund" width="90" />
-  </a><p><strong>Gold</strong> Sponsor</p></div>
-</div>
-<div class="backers">
-  {backers.map(member => <a href={member.website || member.profile}>
-    <img src={member.image || fallback} alt={member.name} width="40" height="40" loading="lazy" />
-  </a>)}
-</div>
-<p><a href="https://opencollective.com/modern-web">Contribute on Open Collective</a></p>
+<section class="home-support" aria-labelledby="supporters-title">
+  <h2 id="supporters-title">Modern Web is <a href="https://opencollective.com/modern-web">supported</a> by</h2>
+  <div class="sponsors">
+    <div>
+      <a href="https://divriots.com/">
+        <img class="light:sl-hidden" src={divriotsDark} alt="Divriots" width="240" />
+        <img class="dark:sl-hidden" src={divriotsLight} alt="Divriots" width="240" />
+      </a>
+      <p><strong>Silver</strong> Sponsor</p>
+    </div>
+    <div>
+      <a href="https://google.com/chrome">
+        <img src={chrome} alt="Chrome’s Web Framework &amp; Tools Performance Fund" width="90" />
+      </a>
+      <p><strong>Gold</strong> Sponsor</p>
+    </div>
+  </div>
+  {backers.length > 0 && (
+    <div class="backers">
+      {backers.map(member => (
+        <a href={member.website || member.profile} title={member.name} aria-label={member.name}>
+          <img src={member.image || fallback} alt="" width="48" height="48" loading="lazy" />
+        </a>
+      ))}
+    </div>
+  )}
+  <p class="contribute"><a href="https://opencollective.com/modern-web">Contribute on Open Collective</a></p>
+</section>

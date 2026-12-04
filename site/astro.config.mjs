@@ -44,7 +44,7 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'twitter:creator', content: '@modern_web_dev' } },
       ],
       components: {
-        Footer: './src/components/Footer.astro',
+        PageFrame: './src/components/PageFrame.astro',
         PageTitle: './src/components/PageTitle.astro',
       },
       customCss: ['./src/site.css'],

@@ -13,20 +13,42 @@ hero:
       variant: secondary
 ---
 
+import { Icon } from '@astrojs/starlight/components';
 import Supporters from '../site/src/components/Supporters.astro';
 
+<section class="home-features" aria-labelledby="why-modern-web">
+
 ## Why Modern Web?
+
+<div class="feature-grid">
+
+<article>
+<Icon name="window" size="1.5rem" />
 
 ### Built on web standards
 
 Work with and extend what's available in modern browsers, while learning skills and writing code with the longevity of the standards themselves.
 
+</article>
+
+<article>
+<Icon name="rocket" size="1.5rem" />
+
 ### Lightweight
 
 Simple solutions that are lightweight and have a low barrier to entry, with extension points for power users.
 
+</article>
+
+<article>
+<Icon name="puzzle" size="1.5rem" />
+
 ### Low complexity
 
 Write code that is close to what actually runs in the browser, reducing abstractions and complexity.
+
+</article>
+</div>
+</section>
 
 <Supporters />
