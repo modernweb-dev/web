@@ -1,4 +1,8 @@
-# Test Runner >> Dev Server ||60
+---
+title: 'Test Runner: Dev Server'
+sidebar:
+  label: 'Dev Server'
+---
 
 Web Test Runner is based on Web Dev Server and shares the same configuration.
 

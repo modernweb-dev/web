@@ -1,4 +1,8 @@
-# Dev Server >> Node API ||6
+---
+title: 'Dev Server: Node API'
+sidebar:
+  label: 'Node API'
+---
 
 The Dev Server has a node API to start the server programmatically.
 

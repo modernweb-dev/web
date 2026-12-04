@@ -1,4 +1,8 @@
-# Building >> Rollup Plugin HTML || 20
+---
+title: 'Building: Rollup Plugin HTML'
+sidebar:
+  label: 'Rollup Plugin HTML'
+---
 
 Plugin for bundling HTML files. Bundles module scripts and linked assets in HTML files and injects the hashed filenames.
 

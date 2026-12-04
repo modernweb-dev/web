@@ -1,4 +1,8 @@
-# Test Runner >> Browser Launchers >> Chrome ||20
+---
+title: 'Browser Launchers: Chrome'
+sidebar:
+  label: 'Chrome'
+---
 
 Runs tests with a locally installed instance of Chrome and controls it using [puppeteer-core](https://www.npmjs.com/package/puppeteer-core). This avoids the post-install step of `puppeteer` or `playwright`, speeding up the installation of projects.
 

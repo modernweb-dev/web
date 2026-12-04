@@ -1,4 +1,8 @@
-# Test Runner >> Browsers ||30
+---
+title: 'Test Runner: Browsers'
+sidebar:
+  label: 'Browsers'
+---
 
 Browser launchers are responsible for opening and controlling the actual browser.
 

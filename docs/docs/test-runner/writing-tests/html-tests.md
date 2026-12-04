@@ -1,4 +1,8 @@
-# Test Runner >> Writing Tests >> HTML Tests ||20
+---
+title: 'Writing Tests: HTML Tests'
+sidebar:
+  label: 'HTML Tests'
+---
 
 HTML files are loaded in the browser as is, and are not processed by a test framework. This way you have full control over the test environment. Depending on which test framework you're using, the way you run your tests can be a little different.
 

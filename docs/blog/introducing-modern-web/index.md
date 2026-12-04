@@ -1,12 +1,19 @@
 ---
 title: 'Introducing: Modern Web'
-pageTitle: 'Introducing: Modern Web'
 published: true
 canonical_url: https://modern-web.dev/blog/introducing-modern-web/
 description: 'Our goal is to provide developers with the guides and tools they need to build for the modern web. We aim to work closely with the browser, and avoid complex abstractions'
 tags: [javascript, opensource, modernweb]
-cover_image: https://github.com/modernweb-dev/web/raw/master/docs/blog/introducing-modern-web/introducing-modern-web-blog-header.jpg
-socialMediaImage: /blog/introducing-modern-web/introducing-modern-web-blog-social-media-image.jpg
+cover_image: https://modern-web.dev/blog/introducing-modern-web/introducing-modern-web-blog-header.jpg
+head:
+  - tag: meta
+    attrs:
+      property: og:image
+      content: https://modern-web.dev/blog/introducing-modern-web/introducing-modern-web-blog-social-media-image.jpg
+  - tag: meta
+    attrs:
+      name: twitter:image
+      content: https://modern-web.dev/blog/introducing-modern-web/introducing-modern-web-blog-social-media-image.jpg
 ---
 
 We are excited to finally introduce our brand new project: Modern Web.

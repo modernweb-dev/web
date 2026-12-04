@@ -1,4 +1,8 @@
-# Dev Server >> Plugins >> Legacy ||6
+---
+title: 'Plugins: Legacy'
+sidebar:
+  label: 'Legacy'
+---
 
 Plugin for using the dev server or test runner on legacy browsers, for example on Internet Explorer 11 which does not support modules.
 

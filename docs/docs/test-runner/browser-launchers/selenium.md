@@ -1,4 +1,8 @@
-# Test Runner >> Browser Launchers >> Selenium ||50
+---
+title: 'Browser Launchers: Selenium'
+sidebar:
+  label: 'Selenium'
+---
 
 Run tests using [selenium-webdriver](https://www.npmjs.com/package/selenium-webdriver).
 

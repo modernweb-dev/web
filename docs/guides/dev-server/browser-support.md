@@ -1,4 +1,8 @@
-# Dev Server >> Browser support ||80
+---
+title: 'Dev Server: Browser support'
+sidebar:
+  label: 'Browser support'
+---
 
 Web Dev Server is based on development using features available in modern browsers. With the help of plugins, we can use the dev server on older browsers as well.
 

@@ -1,4 +1,8 @@
-# Dev Server >> Writing Plugins >> Examples ||2
+---
+title: 'Writing Plugins: Examples'
+sidebar:
+  label: 'Examples'
+---
 
 Common examples using plugins.
 

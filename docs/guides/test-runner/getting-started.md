@@ -1,4 +1,8 @@
-# Test Runner >> Getting Started ||10
+---
+title: 'Test Runner: Getting Started'
+sidebar:
+  label: 'Getting Started'
+---
 
 Testing your code is very important to have the confidence to release often.
 Green tests should mean that the change is good to go 👍

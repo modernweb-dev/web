@@ -1,4 +1,8 @@
-# Dev Server >> TypeScript and JSX ||50
+---
+title: 'Dev Server: TypeScript and JSX'
+sidebar:
+  label: 'TypeScript and JSX'
+---
 
 ## JSX
 

@@ -1,4 +1,8 @@
-# Dev Server >> Getting Started ||10
+---
+title: 'Dev Server: Getting Started'
+sidebar:
+  label: 'Getting Started'
+---
 
 Web Dev Server helps developing for the web, using native browser features like es modules. It is ideal for buildless workflows and has a plugin architecture for light code transformations.
 

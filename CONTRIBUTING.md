@@ -30,6 +30,24 @@ npm run build
 
 This will download and install all packages needed.
 
+## Working on modern-web.dev
+
+The site uses Astro and Starlight. With Node 24, run these commands from the repository root:
+
+```sh
+npm ci --workspace @web/site --ignore-scripts
+npm start
+```
+
+The docs-only install skips the monorepo’s Git hook setup. A full `npm ci` also installs the site.
+
+Edit pages under `docs/`. Use Starlight frontmatter for page titles and add new pages to
+`site/sidebar.json`. Relative Markdown links work in both GitHub and the built site. The CSS guide
+uses an `html live` fence to render an example and its source.
+
+Run `npm run build:site` and then `npm run start:build` to preview the static output in `_site/`,
+including the production search index and service worker.
+
 ## Making Your Changes
 
 First, update your fork with the latest code from upstream, then create a new branch for your work.

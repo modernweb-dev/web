@@ -1,4 +1,8 @@
-# Going Buildless >> Serving ||10
+---
+title: 'Going Buildless: Serving'
+sidebar:
+  label: 'Serving'
+---
 
 The fundamental relationship at the heart of the web is the relationship between the server and the client or browser (we'll use "browser" and "client" interchangeably for the rest of this article).
 

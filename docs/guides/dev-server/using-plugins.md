@@ -1,4 +1,8 @@
-# Dev Server >> Using plugins ||40
+---
+title: 'Dev Server: Using plugins'
+sidebar:
+  label: 'Using plugins'
+---
 
 By default, the dev server serves your code to the browser as is without modifications. There is a rich plugin API that can be used to modify code before it is served to the browser. Using a small adapter, the dev server supports most rollup plugins as well.
 

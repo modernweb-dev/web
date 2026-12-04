@@ -1,4 +1,8 @@
-# Building >> Rollup Plugin Copy ||40
+---
+title: 'Building: Rollup Plugin Copy'
+sidebar:
+  label: 'Rollup Plugin Copy'
+---
 
 A Rollup plugin which copies asset files while retaining the relative folder structure.
 

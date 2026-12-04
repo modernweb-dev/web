@@ -1,4 +1,8 @@
-# Test Runner >> Watch and Debug ||20
+---
+title: 'Test Runner: Watch and Debug'
+sidebar:
+  label: 'Watch and Debug'
+---
 
 During development, it can be annoying to re-run all your tests manually every time there is a change.
 Watch mode helps by watching the file system, re-running the tests that have changes, and reporting the updated results.

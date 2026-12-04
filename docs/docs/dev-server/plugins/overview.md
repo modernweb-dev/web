@@ -1,4 +1,8 @@
-# Dev Server >> Plugins >> Overview ||1
+---
+title: 'Plugins: Overview'
+sidebar:
+  label: 'Overview'
+---
 
 Web Dev Server comes with a few plugins out of the box.
 

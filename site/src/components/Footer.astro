@@ -1,0 +1,16 @@
+---
+import DefaultFooter from '@astrojs/starlight/components/Footer.astro';
+import groups from '../../../docs/_data/footer.json';
+---
+<DefaultFooter />
+<nav class="footer-links" aria-label="Footer">
+  {groups.map(group => <section>
+    <strong>{group.name}</strong>
+    <ul>{group.children.map(({ text, href }) => <li><a href={href}>{text}</a></li>)}</ul>
+  </section>)}
+</nav>
+<script>
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(console.error);
+  }
+</script>

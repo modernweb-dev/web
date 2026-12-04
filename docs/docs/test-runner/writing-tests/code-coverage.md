@@ -1,4 +1,8 @@
-# Test Runner >> Writing Tests >> Code Coverage ||40
+---
+title: 'Writing Tests: Code Coverage'
+sidebar:
+  label: 'Code Coverage'
+---
 
 You can run tests with code coverage using the `--coverage` flag:
 

@@ -1,4 +1,8 @@
-# Test Runner >> Reporters >> Overview ||10
+---
+title: 'Reporters: Overview'
+sidebar:
+  label: 'Overview'
+---
 
 You can customize the test reporters using the `reporters` option.
 

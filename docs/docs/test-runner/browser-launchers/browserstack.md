@@ -1,4 +1,8 @@
-# Test Runner >> Browser Launchers >> Browserstack ||60
+---
+title: 'Browser Launchers: Browserstack'
+sidebar:
+  label: 'Browserstack'
+---
 
 Browser launchers for web test runner to run tests remotely on [Browserstack](https://www.browserstack.com/).
 

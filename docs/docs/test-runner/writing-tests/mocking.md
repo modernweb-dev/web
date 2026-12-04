@@ -1,4 +1,8 @@
-# Test Runner >> Writing Tests >> Mocking ||50
+---
+title: 'Writing Tests: Mocking'
+sidebar:
+  label: 'Mocking'
+---
 
 ## Mocking functions
 

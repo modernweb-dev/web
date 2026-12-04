@@ -1,4 +1,8 @@
-# Test Runner >> Testing in a CI ||9
+---
+title: 'Test Runner: Testing in a CI'
+sidebar:
+  label: 'Testing in a CI'
+---
 
 It's possible to use the test runner in a CI, but because it runs tests on a real browser you need to ensure the CI environments can support it.
 

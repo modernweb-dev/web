@@ -1,4 +1,8 @@
-# Dev Server >> Writing Plugins >> Hooks ||3
+---
+title: 'Writing Plugins: Hooks'
+sidebar:
+  label: 'Hooks'
+---
 
 ## Hook: serve
 

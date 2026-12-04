@@ -1,4 +1,8 @@
-# Test Runner >> Reporters >> JUnit ||20
+---
+title: 'Reporters: JUnit'
+sidebar:
+  label: 'JUnit'
+---
 
 JUnit XML reporter for web test runner
 

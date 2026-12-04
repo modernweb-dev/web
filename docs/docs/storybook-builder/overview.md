@@ -1,12 +1,8 @@
 ---
-eleventyNavigation:
-  key: Storybook Builder >> Overview
-  title: Overview
-  parent: Storybook Builder
-  order: 1
+title: 'Web Storybook Builder'
+sidebar:
+  label: 'Overview'
 ---
-
-# Web Storybook Builder
 
 `@web/storybook-builder` is a [Storybook builder](https://storybook.js.org/docs/builders) powered by [`@web/dev-server`](../dev-server/overview.md).
 If you are using the ecosystem of `@web/dev-server` and `@web/test-runner`, then this is the right choice for your Storybook setup.

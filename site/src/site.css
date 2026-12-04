@@ -1,0 +1,33 @@
+:root {
+  --sl-color-accent-high: #cee5f6;
+  --sl-color-accent: #3f93ce;
+  --sl-color-accent-low: #1d3557;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-high: #1d3557;
+  --sl-color-accent: #235f8a;
+  --sl-color-accent-low: #cee5f6;
+}
+.footer-links, .sponsors, .backers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.footer-links ul {
+  padding: 0;
+  list-style: none;
+}
+.sponsors {
+  align-items: end;
+}
+.backers {
+  gap: 0.5rem;
+}
+.backers img {
+  border-radius: 50%;
+}
+.live-example {
+  padding: 1rem;
+  border: 1px solid var(--sl-color-gray-5);
+}
