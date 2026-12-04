@@ -34,6 +34,9 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
 
   const root = `/${section.id}/`;
   route.sidebar = labelGroups(group.entries.filter(entry => entry.type !== 'link' || entry.href !== root));
+  for (const entry of route.sidebar) {
+    if (entry.type === 'group') entry.collapsed = false;
+  }
   if (route.id === section.id) route.toc = undefined;
 
   for (const direction of ['prev', 'next'] as const) {
