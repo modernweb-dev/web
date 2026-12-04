@@ -54,7 +54,7 @@
     "@prettier/plugin-xml": "^3.4.2",
     "@rollup/plugin-node-resolve": "^15.2.3",
     "@rollup/plugin-terser": "^0.4.4",
-    "@rollup/plugin-typescript": "^11.1.5",
+    "@rollup/plugin-typescript": "^12.3.1",
     "@types/fs-extra": "^11.0.4",
     "@types/node": "*",
     "alex": "^11.0.0",
