@@ -1,5 +1,11 @@
 # @web/test-runner-mocha
 
+## 1.1.1
+
+### Patch Changes
+
+- 6c39db9: update @rollup/plugin-typescript to v12
+
 ## 1.1.0
 
 ### Minor Changes
