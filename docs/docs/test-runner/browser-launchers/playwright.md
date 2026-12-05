@@ -64,6 +64,37 @@ export default {
 };
 ```
 
+## Connecting to an existing browser
+
+`connectBrowser` can return a Playwright connection for regular test runs. Playwright's `connect` accepts a Playwright server endpoint, while `connectOverCDP` accepts a browser-level Chromium debugging endpoint.
+
+```js
+import { playwright, playwrightLauncher } from '@web/test-runner-playwright';
+
+export default {
+  browsers: [
+    playwrightLauncher({
+      product: 'chromium',
+      async connectBrowser() {
+        const endpoint = process.env.BROWSER_CDP_URL;
+        if (!endpoint) {
+          throw new Error('Set BROWSER_CDP_URL to a Chromium browser endpoint.');
+        }
+        try {
+          return await playwright.chromium.connectOverCDP(endpoint);
+        } catch {
+          throw new Error('Could not connect to Chromium. Check the browser endpoint.');
+        }
+      },
+    }),
+  ],
+};
+```
+
+Keep the complete endpoint in a secret and pass it unchanged. For an example of obtaining a browser-level URL, see the [Cloudbrowser connection guide](https://cloudbrowser.tv/docs/connections).
+
+The browser needs to reach the test server over HTTP and WebSocket. Configure the test runner's `hostname` to an address the browser can reach. Chrome's localhost refers to the machine where Chrome runs. The runner closes its test contexts and disconnects at the end of the run. Debug sessions still launch a local Playwright browser.
+
 ## Customizing browser context and page
 
 You can customize the way the browser context or playwright page is created. This allows configuring the test environment. Check the [official documentation](https://playwright.dev/docs/api/class-playwright) for all API options.
