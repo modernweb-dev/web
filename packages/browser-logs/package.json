@@ -25,7 +25,8 @@
     "node": ">=22.0.0"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node scripts/minify-browser-scripts.mjs",
+    "build:production": "tsc && node scripts/minify-browser-scripts.mjs",
     "test:node": "node --experimental-strip-types --test --test-force-exit \"test/**/*.test.ts\"",
     "test:watch": "node --experimental-strip-types --test --test-force-exit --watch \"test/**/*.test.ts\""
   },
@@ -50,6 +51,7 @@
     "errorstacks": "^2.4.1"
   },
   "devDependencies": {
-    "puppeteer": "^25.0.0"
+    "puppeteer": "^25.0.0",
+    "terser": "^5.14.2"
   }
 }
