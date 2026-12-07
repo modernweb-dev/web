@@ -1,6 +1,7 @@
 import * as playwright from 'playwright';
 import { LaunchOptions, devices } from 'playwright';
 import {
+  ConnectBrowserFn,
   CreateBrowserContextFn,
   CreatePageFn,
   PlaywrightLauncher,
@@ -14,6 +15,8 @@ export { PlaywrightLauncher, devices, playwright, type ProductType };
 export interface PlaywrightLauncherArgs {
   product?: ProductType;
   launchOptions?: LaunchOptions;
+  /** Supplies a connection to an existing browser for regular test sessions. */
+  connectBrowser?: ConnectBrowserFn;
   createBrowserContext?: CreateBrowserContextFn;
   createPage?: CreatePageFn;
   __experimentalWindowFocus__?: boolean;
@@ -24,6 +27,7 @@ export function playwrightLauncher(args: PlaywrightLauncherArgs = {}) {
   const {
     product = 'chromium',
     launchOptions = {},
+    connectBrowser,
     createBrowserContext = ({ browser }) => browser.newContext(),
     createPage = ({ context }) => context.newPage(),
     __experimentalWindowFocus__ = false,
@@ -43,5 +47,6 @@ export function playwrightLauncher(args: PlaywrightLauncherArgs = {}) {
     createPage,
     __experimentalWindowFocus__,
     concurrency,
+    connectBrowser,
   );
 }
