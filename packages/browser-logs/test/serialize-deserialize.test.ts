@@ -773,3 +773,55 @@ describe('deserialize security', function () {
     });
   });
 });
+
+describe('deserialize reserved word names', function () {
+  // A reserved word matches the identifier pattern but cannot name a function,
+  // so `new Function` throws a SyntaxError. Before the guard that escaped the
+  // reviver and JSON.parse, and `deserialize` returned null — discarding every
+  // other log in the same payload, not just the offending value.
+  const reservedWords = ['function', 'class', 'return', 'null', 'true', 'typeof', 'new', 'delete'];
+
+  it('keeps the payload when a constructor name is a reserved word', async () => {
+    for (const name of reservedWords) {
+      const payload = JSON.stringify({
+        message: 'hello',
+        obj: { __WTR_CONSTRUCTOR_NAME__: name, data: 'test' },
+      });
+
+      const deserialized = await deserialize(payload);
+
+      assert.notEqual(deserialized, null, `Expected ${name} not to discard the payload`);
+      assert.equal(deserialized.message, 'hello');
+      assert.equal(deserialized.obj.data, 'test');
+      assert.equal(deserialized.obj.constructor.name, '__unknown__');
+    }
+  });
+
+  it('keeps the payload when a function name is a reserved word', async () => {
+    for (const name of reservedWords) {
+      const payload = JSON.stringify({
+        message: 'hello',
+        fn: { __WTR_TYPE__: 'Function', name },
+      });
+
+      const deserialized = await deserialize(payload);
+
+      assert.notEqual(deserialized, null, `Expected ${name} not to discard the payload`);
+      assert.equal(deserialized.message, 'hello');
+      assert.equal(typeof deserialized.fn, 'function');
+      assert.equal(deserialized.fn.name, 'anonymous');
+    }
+  });
+
+  it('still allows names that only look reserved', async () => {
+    const validNames = ['classic', 'functional', 'newValue', '_null', 'returns'];
+
+    for (const name of validNames) {
+      const payload = JSON.stringify({ __WTR_CONSTRUCTOR_NAME__: name });
+
+      const deserialized = await deserialize(payload);
+
+      assert.equal(deserialized.constructor.name, name, `Expected ${name} to be allowed`);
+    }
+  });
+});
