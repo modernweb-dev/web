@@ -17,7 +17,6 @@ demo
 CHANGELOG.md
 .changeset
 _site
-_site-dev
 dist-types
 /site/.astro
 /site/node_modules
