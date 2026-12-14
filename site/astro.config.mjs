@@ -50,7 +50,7 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
       },
       customCss: ['./src/site.css'],
-      routeMiddleware: './src/sidebar.ts',
+      routeMiddleware: ['./src/sidebar.ts', './src/social-meta.ts'],
       sidebar: sidebarSections.map(({ label, id }) => ({
         label,
         collapsed: true,
