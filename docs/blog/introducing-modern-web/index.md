@@ -1,6 +1,7 @@
 ---
 title: 'Introducing: Modern Web'
 published: true
+date: 2020-08-27
 canonical_url: https://modern-web.dev/blog/introducing-modern-web/
 description: 'Our goal is to provide developers with the guides and tools they need to build for the modern web. We aim to work closely with the browser, and avoid complex abstractions'
 tags: [javascript, opensource, modernweb]

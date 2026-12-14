@@ -1,6 +1,65 @@
 ---
 import DefaultTitle from '@astrojs/starlight/components/PageTitle.astro';
 import { slug } from 'github-slugger';
-const { title } = Astro.locals.starlightRoute.entry.data;
+const { id, data: { title, cover_image, date, tags } } = Astro.locals.starlightRoute.entry;
+const isBlogPost = id.startsWith('blog/') && id !== 'blog/index';
+const formattedDate = date?.toLocaleDateString('en-US', {
+  weekday: 'short',
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+// Covers point at the production site; serve them from this build so previews work too.
+let cover = cover_image;
+if (cover && Astro.site) {
+  const url = new URL(cover, Astro.site);
+  if (url.origin === Astro.site.origin) cover = url.pathname;
+}
 ---
 <div id={slug(title)}><DefaultTitle /></div>
+{isBlogPost && (date || tags?.length) && (
+  <div class="post-meta">
+    {date && <div><strong>Date</strong><time datetime={date.toISOString().slice(0, 10)}>{formattedDate}</time></div>}
+    {tags && tags.length > 0 && <div>
+      <strong>Tags</strong>
+      <ul>{tags.map(tag => <li>{tag}</li>)}</ul>
+    </div>}
+  </div>
+)}
+{cover && <img class="cover-image" src={cover} alt="" />}
+
+<style>
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-top: 1rem;
+    font-size: var(--sl-text-sm);
+  }
+  .post-meta strong,
+  .post-meta time {
+    display: block;
+  }
+  .post-meta ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .post-meta li {
+    padding: 0.125rem 0.625rem;
+    border-radius: 999px;
+    background: var(--sl-color-gray-5);
+  }
+  .cover-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+    border-radius: 0.5rem;
+  }
+</style>
