@@ -31,7 +31,6 @@ dist-types
 /packages/*/dist
 tsconfig.tsbuildinfo
 _site
-_site-dev
 stats.html
 
 local.log

@@ -2,8 +2,8 @@ import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-import { sections } from './src/sections';
 import { documentationLinks, liveHtmlExamples } from './markdown.mjs';
+import { sidebarSections } from './src/sections';
 
 export default defineConfig({
   site: 'https://modern-web.dev',
@@ -50,8 +50,8 @@ export default defineConfig({
         PageTitle: './src/components/PageTitle.astro',
       },
       customCss: ['./src/site.css'],
-      routeMiddleware: './src/sidebar.ts',
-      sidebar: sections.map(({ label, id }) => ({
+      routeMiddleware: ['./src/sidebar.ts', './src/social-meta.ts'],
+      sidebar: sidebarSections.map(({ label, id }) => ({
         label,
         collapsed: true,
         items: [{ autogenerate: { directory: `../docs/${id}`, collapsed: true } }],

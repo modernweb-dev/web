@@ -14,20 +14,17 @@ interface Member {
   image?: string;
 }
 
-let backers: Member[] = [];
-try {
-  const response = await fetch('https://opencollective.com/modern-web/members/all.json', {
-    signal: AbortSignal.timeout(6000),
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const members: Member[] = await response.json();
-  backers = members.filter(member =>
-    member.role === 'BACKER' && member.isActive && !member.tier?.includes('Sponsor')
-    && /^https?:\/\//i.test(member.website || member.profile)
-  );
-} catch (error) {
-  console.warn('Could not load Open Collective backers.', error);
+const response = await fetch('https://opencollective.com/modern-web/members/all.json', {
+  signal: AbortSignal.timeout(30000),
+});
+if (!response.ok) {
+  throw new Error(`Could not load Open Collective backers: HTTP ${response.status}`);
 }
+const members: Member[] = await response.json();
+const backers = members.filter(member =>
+  member.role === 'BACKER' && member.isActive && !member.tier?.includes('Sponsor')
+  && /^https?:\/\//i.test(member.website || member.profile)
+);
 ---
 <section class="home-support" aria-labelledby="supporters-title">
   <h2 id="supporters-title">Modern Web is <a href="https://opencollective.com/modern-web">supported</a> by</h2>
