@@ -1,4 +1,9 @@
-# Test Runner >> Code Coverage ||50
+---
+title: 'Test Runner: Code Coverage'
+sidebar:
+  order: 110
+  label: 'Code Coverage'
+---
 
 Once you have a decent set of tests you may want to look into what could still be improved.
 Code coverage can help to find which code segments have not yet been tested.

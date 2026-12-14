@@ -1,0 +1,20 @@
+---
+import groups from '../../../docs/_data/footer.json';
+---
+<footer class="site-footer">
+  <nav aria-label="Footer">
+    {groups.map(group => (
+      <section>
+        <h2>{group.name}</h2>
+        <ul>
+          {group.children.map(({ text, href }) => <li><a href={href}>{text}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </nav>
+</footer>
+<script>
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(console.error);
+  }
+</script>

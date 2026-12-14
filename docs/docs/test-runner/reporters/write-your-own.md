@@ -1,4 +1,9 @@
-# Test Runner >> Reporters >> Write Your Own ||30
+---
+title: 'Reporters: Write Your Own'
+sidebar:
+  order: 290
+  label: 'Write Your Own'
+---
 
 A reporter reports test results and/or test progress. It is an object with several hooks which are called during the lifecycle of of the test runner. The actual logging to the terminal is managed by the test run to ensure interaction with the dynamic progress bar and watch menu are managed properly.
 

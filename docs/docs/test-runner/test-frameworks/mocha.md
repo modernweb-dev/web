@@ -1,4 +1,9 @@
-# Test Runner >> Test Frameworks >> Mocha ||10
+---
+title: 'Test Frameworks: Mocha'
+sidebar:
+  order: 110
+  label: 'Mocha'
+---
 
 Test framework implementation of [Mocha](https://mochajs.org/).
 

@@ -19,5 +19,6 @@ CHANGELOG.md
 _site
 _site-dev
 dist-types
-/docs/_merged_data
+/site/.astro
+/site/node_modules
 **/__snapshots__/**

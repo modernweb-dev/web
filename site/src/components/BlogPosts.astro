@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+const posts = await getCollection('docs', entry => entry.id.startsWith('blog/') && entry.data.published === true);
+---
+{posts.map(({ id, data }) => <article>
+  <a href={`/${id}/`}>
+    {data.cover_image && <img src={data.cover_image.replace(Astro.site!.origin + '/', '/')} alt="" />}
+    <h2>{data.title}</h2>
+  </a>
+  <p>{data.description}</p>
+</article>)}

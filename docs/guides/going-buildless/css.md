@@ -1,9 +1,9 @@
-# Going Buildless >> CSS ||30
-
-```js script
-// TODO: find out why this is needed?
-import { html } from 'lit-html';
-```
+---
+title: 'Going Buildless: CSS'
+sidebar:
+  order: 40
+  label: 'CSS'
+---
 
 <abbr>CSS</abbr> stands for "Cascading Style Sheets", and it is the primary way to design web content, whether visually or audially.
 
@@ -48,7 +48,7 @@ You can also declare a variable by using it in scope with a fallback.
 
 With this CSS in play, the following document would show two paragraphs, both `cornflowerblue`, one with large text.
 
-```html preview-story
+```html live
 <style>
   :host {
     --my-background-color: green;
@@ -99,7 +99,7 @@ Some commonly-used inherited properties include:
 
 All CSS custom properties are inherited, as well, meaning you can use them to pierce Shadow boundaries. This is a common way to apply a theme to a whole page, where individual components apply custom properties internally.
 
-```CSS
+```css
 html {
   --theme-heading-color: darkblue;
   --theme-border-radius: 4px;

@@ -1,4 +1,6 @@
-# Netlify build settings for modern-web.dev
+[build]
+  command = "npm run build:site"
+  publish = "_site"
+
 [build.environment]
-  # Match the root package.json engines field
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"

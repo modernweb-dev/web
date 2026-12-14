@@ -1,4 +1,9 @@
-# Test Runner >> Responsive Sites ||40
+---
+title: 'Test Runner: Responsive Sites'
+sidebar:
+  order: 100
+  label: 'Responsive Sites'
+---
 
 With the world going mobile first, it is more important than ever to test your code against different viewport.
 

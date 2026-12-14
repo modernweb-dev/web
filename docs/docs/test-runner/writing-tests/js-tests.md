@@ -1,4 +1,9 @@
-# Test Runner >> Writing Tests >> JS Tests ||10
+---
+title: 'Writing Tests: JS Tests'
+sidebar:
+  order: 50
+  label: 'JS Tests'
+---
 
 Javascript files are loaded by the test framework that is configured. The default test framework is mocha, which loads your test as a standard browser es module. You can use module imports to import your code and any modules you want to use for testing.
 

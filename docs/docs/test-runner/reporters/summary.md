@@ -1,4 +1,9 @@
-# Test Runner >> Reporters >> Summary ||30
+---
+title: 'Reporters: Summary'
+sidebar:
+  order: 280
+  label: 'Summary'
+---
 
 Mocha-style summary reporter for Web Test Runner
 

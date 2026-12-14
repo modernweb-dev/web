@@ -1,4 +1,9 @@
-# Test Runner >> Commands ||6
+---
+title: 'Test Runner: Commands'
+sidebar:
+  order: 230
+  label: 'Commands'
+---
 
 Commands for executing code server-side during your tests in the browser. To control the browser page, access the file system, or execute NodeJS libraries.
 

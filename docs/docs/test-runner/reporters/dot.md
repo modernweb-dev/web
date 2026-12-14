@@ -1,4 +1,9 @@
-# Test Runner >> Reporters >> Dot ||40
+---
+title: 'Reporters: Dot'
+sidebar:
+  order: 300
+  label: 'Dot'
+---
 
 Mocha-style dot reporter for Web Test Runner
 

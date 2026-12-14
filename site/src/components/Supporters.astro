@@ -1,0 +1,59 @@
+---
+import chrome from '../../../docs/_assets/supporters/chrome.svg?url';
+import divriotsLight from '../../../docs/_assets/supporters/divriots-light.svg?url';
+import divriotsDark from '../../../docs/_assets/supporters/divriots-dark.svg?url';
+import fallback from '../../../docs/_assets/logo.svg?url';
+
+interface Member {
+  role: string;
+  isActive: boolean;
+  tier?: string;
+  name: string;
+  website?: string;
+  profile: string;
+  image?: string;
+}
+
+let backers: Member[] = [];
+try {
+  const response = await fetch('https://opencollective.com/modern-web/members/all.json', {
+    signal: AbortSignal.timeout(6000),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const members: Member[] = await response.json();
+  backers = members.filter(member =>
+    member.role === 'BACKER' && member.isActive && !member.tier?.includes('Sponsor')
+    && /^https?:\/\//i.test(member.website || member.profile)
+  );
+} catch (error) {
+  console.warn('Could not load Open Collective backers.', error);
+}
+---
+<section class="home-support" aria-labelledby="supporters-title">
+  <h2 id="supporters-title">Modern Web is <a href="https://opencollective.com/modern-web">supported</a> by</h2>
+  <div class="sponsors">
+    <div>
+      <a href="https://divriots.com/">
+        <img class="light:sl-hidden" src={divriotsDark} alt="Divriots" width="240" />
+        <img class="dark:sl-hidden" src={divriotsLight} alt="Divriots" width="240" />
+      </a>
+      <p><strong>Silver</strong> Sponsor</p>
+    </div>
+    <div>
+      <a href="https://google.com/chrome">
+        <img src={chrome} alt="Chrome’s Web Framework &amp; Tools Performance Fund" width="90" />
+      </a>
+      <p><strong>Gold</strong> Sponsor</p>
+    </div>
+  </div>
+  {backers.length > 0 && (
+    <div class="backers">
+      {backers.map(member => (
+        <a href={member.website || member.profile} title={member.name} aria-label={member.name}>
+          <img src={member.image || fallback} alt="" width="48" height="48" loading="lazy" />
+        </a>
+      ))}
+    </div>
+  )}
+  <p class="contribute"><a href="https://opencollective.com/modern-web">Contribute on Open Collective</a></p>
+</section>

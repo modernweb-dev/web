@@ -1,4 +1,9 @@
-# Test Runner >> CLI and Configuration ||2
+---
+title: 'Test Runner: CLI and Configuration'
+sidebar:
+  order: 30
+  label: 'CLI and Configuration'
+---
 
 The test runner can be configured using CLI flags, or with a configuration file.
 

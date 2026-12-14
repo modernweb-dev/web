@@ -1,4 +1,9 @@
-# Dev Server >> Storybook ||70
+---
+title: 'Dev Server: Storybook'
+sidebar:
+  order: 210
+  label: 'Storybook'
+---
 
 > `@web/dev-server-storybook` is deprecated. Use [@web/storybook-builder](../../docs/storybook-builder/index.md) instead.
 

@@ -1,10 +1,8 @@
 ---
-eleventyNavigation:
-  key: Guides
-  order: 10
+title: 'Learning Modern Web'
+sidebar:
+  order: 0
 ---
-
-# Learning Modern Web
 
 In this section, we help you become confident in building for the modern web.
 

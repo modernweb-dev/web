@@ -1,4 +1,9 @@
-# Dev Server >> Plugins >> Import Maps ||5
+---
+title: 'Plugins: Import Maps'
+sidebar:
+  order: 390
+  label: 'Import Maps'
+---
 
 Plugin for resolving imports using [Import maps](https://github.com/WICG/import-maps).
 

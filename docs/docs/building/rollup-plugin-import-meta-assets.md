@@ -1,4 +1,9 @@
-# Building >> Rollup Plugin Import Meta Assets ||30
+---
+title: 'Building: Rollup Plugin Import Meta Assets'
+sidebar:
+  order: 530
+  label: 'Rollup Plugin Import Meta Assets'
+---
 
 Rollup plugin that detects assets references relative to modules using patterns such as `new URL('./assets/my-img.png', import.meta.url)`.
 

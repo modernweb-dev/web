@@ -1,0 +1,22 @@
+{
+  "name": "@web/site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "build": "astro build && node scripts/service-worker.mjs",
+    "dev": "astro dev",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.0",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.4.14",
+    "github-slugger": "^2.0.0",
+    "unist-util-visit": "^5.2.0",
+    "vite-plugin-static-copy": "^4.1.1",
+    "workbox-build": "^7.4.1"
+  }
+}

@@ -1,4 +1,9 @@
-# Storybook Builder >> Frameworks ||3
+---
+title: 'Storybook Builder: Frameworks'
+sidebar:
+  order: 600
+  label: 'Frameworks'
+---
 
 Storybook supports different technologies via [frameworks](https://storybook.js.org/docs/api/new-frameworks).
 Frameworks simplify the configuration of the Storybook for a specific builder like `@web/storybook-builder`.
