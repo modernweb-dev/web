@@ -1,6 +1,8 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
 import { sections } from './sections';
 
+// Starlight builds one sidebar containing both Guides and Docs. The header treats them as
+// separate sections, so use the first URL segment to show only the active section’s pages.
 export const onRequest = defineRouteMiddleware(({ locals }) => {
   const route = locals.starlightRoute;
   const section = sections.find(({ id }) => id === route.id.split('/')[0]);
@@ -23,6 +25,7 @@ export const onRequest = defineRouteMiddleware(({ locals }) => {
     return;
   }
 
+  // The header already links to the section landing page.
   const root = `/${section.id}/`;
   route.sidebar = group.entries.filter(entry => entry.type !== 'link' || entry.href !== root);
 
