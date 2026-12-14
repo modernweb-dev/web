@@ -4,7 +4,7 @@ import Search from '@astrojs/starlight/components/Search.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
 import LanguageSelect from '@astrojs/starlight/components/LanguageSelect.astro';
-import { sections } from '../sections';
+import { headerSections } from '../sections';
 
 const { id } = Astro.locals.starlightRoute;
 const [activeSection] = id.split('/');
@@ -13,7 +13,7 @@ const [activeSection] = id.split('/');
   <div class="brand"><SiteTitle /></div>
   <div class="search print:hidden"><Search /></div>
   <nav aria-label="Site sections" class="print:hidden">
-    {sections.map(section => (
+    {headerSections.map(section => (
       <a href={`/${section.id}/`} aria-current={section.id === activeSection ? (section.id === id ? 'page' : 'location') : undefined}>
         {section.label}
       </a>
