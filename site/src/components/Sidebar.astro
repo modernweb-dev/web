@@ -1,0 +1,11 @@
+---
+import MobileMenuFooter from '@astrojs/starlight/components/MobileMenuFooter.astro';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import SidebarItems from './SidebarItems.astro';
+
+const { id, sidebar } = Astro.locals.starlightRoute;
+---
+<SidebarPersister>
+  <SidebarItems entries={sidebar} directory={`/${id.split('/')[0]}/`} root />
+</SidebarPersister>
+<div class="md:sl-hidden"><MobileMenuFooter /></div>

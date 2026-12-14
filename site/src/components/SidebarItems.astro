@@ -1,0 +1,90 @@
+---
+import { Badge, Icon } from '@astrojs/starlight/components';
+import SidebarRestorePoint from '@astrojs/starlight/components/SidebarRestorePoint.astro';
+import type { StarlightRouteData } from '@astrojs/starlight/route-data';
+
+type SidebarLink = Extract<StarlightRouteData['sidebar'][number], { type: 'link' }>;
+
+interface Props {
+  entries: StarlightRouteData['sidebar'];
+  directory: string;
+  root?: boolean;
+}
+
+const { entries, directory, root = false } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+<ul class:list={{ root }}>
+  {entries.map(entry => {
+    const group = entry.type === 'group' ? entry : undefined;
+    const path = group ? directory + group.label + '/' : directory;
+    const link = entry.type === 'link' ? entry : entry.entries.find(
+      (child): child is SidebarLink => child.type === 'link' && child.href === path
+    );
+    const children = group?.entries.filter(child => child !== link) ?? [];
+    const label = link?.label ?? entry.label.replace(/(^|-)(\w)/g, (_, space, letter) =>
+      (space ? ' ' : '') + letter.toUpperCase()
+    );
+    return <li>
+      {link && <a {...link.attrs} href={link.href} aria-current={link.isCurrent ? 'page' : undefined}
+        class:list={[link.attrs.class, { 'group-link': children.length > 0 }]}>
+        {label}{link.badge && <Badge {...link.badge} />}
+      </a>}
+      {children.length > 0 && <details open={root || pathname.startsWith(path) || !group?.collapsed}>
+        <summary aria-label={link ? `Toggle ${label} pages` : undefined}>
+          {!link && label}
+          <Icon name="right-caret" class="caret" size="1.25rem" />
+        </summary>
+        <SidebarRestorePoint />
+        <Astro.self entries={children} directory={path} />
+      </details>}
+    </li>;
+  })}
+</ul>
+
+<style>
+  ul { list-style: none; padding: 0; }
+  li { position: relative; overflow-wrap: anywhere; }
+  ul:not(.root) > li {
+    margin-inline-start: 0.5rem;
+    padding-inline-start: 0.5rem;
+    border-inline-start: 1px solid var(--sl-color-hairline-light);
+  }
+  .root > li + li { margin-block-start: 0.5rem; }
+  a, summary {
+    display: block;
+    padding: 0.3em 0.5rem;
+    color: var(--sl-color-gray-2);
+    line-height: 1.4;
+    text-decoration: none;
+    border-radius: 0.25rem;
+  }
+  a:hover, summary:hover { color: var(--sl-color-white); }
+  .root > li > a, .root > li > details > summary { font-weight: 600; }
+  .group-link { margin-inline-end: 2rem; min-height: 2rem; }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    min-height: 2rem;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .group-link + details > summary {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    justify-content: center;
+    width: 2rem;
+  }
+  details[open] > summary .caret { transform: rotate(90deg); }
+  a[aria-current='page'] {
+    color: var(--sl-color-text-invert);
+    background-color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+  @media (min-width: 50rem) {
+    ul { font-size: var(--sl-text-sm); }
+    .root > li > a { font-size: var(--sl-text-base); }
+  }
+</style>

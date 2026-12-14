@@ -110,7 +110,7 @@ const [activeSection] = id.split('/');
     .site-header {
       --article-start: max(
         var(--column-inset),
-        calc((100% + var(--sl-sidebar-width) - var(--docs-content-width)) / 2)
+        calc((100% - var(--docs-content-width)) / 2 - var(--sl-content-pad-x))
       );
     }
   }

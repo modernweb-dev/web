@@ -200,14 +200,6 @@
 
 html[data-has-sidebar] {
   --sl-content-width: var(--docs-content-width);
-  --sl-mobile-toc-height: 0rem;
-}
-
-/* Nested group labels follow the typography of the page links beside them. */
-.top-level ul .group-label .large {
-  font-size: inherit;
-  font-weight: normal;
-  color: var(--sl-color-gray-2);
 }
 
 html[data-has-sidebar] main {
@@ -223,10 +215,6 @@ html[data-has-sidebar] .sl-markdown-content {
 }
 
 @media (min-width: 50rem) {
-  .top-level ul .group-label .large {
-    font-size: var(--sl-text-sm);
-  }
-
   html[data-has-sidebar] .sl-markdown-content {
     font-size: 0.9375rem;
     line-height: 1.6;

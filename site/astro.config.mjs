@@ -43,10 +43,9 @@ export default defineConfig({
         },
         { tag: 'meta', attrs: { name: 'twitter:creator', content: '@modern_web_dev' } },
       ],
-      tableOfContents: { maxHeadingLevel: 2 },
       components: {
         Header: './src/components/Header.astro',
-        TwoColumnContent: './src/components/ArticleLayout.astro',
+        Sidebar: './src/components/Sidebar.astro',
         PageFrame: './src/components/PageFrame.astro',
         PageTitle: './src/components/PageTitle.astro',
       },
