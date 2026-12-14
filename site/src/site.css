@@ -146,8 +146,15 @@
   margin-top: 1.25rem;
 }
 
+.main-frame {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
 .site-footer {
   position: relative;
+  margin-block-start: auto;
   background: #1d3557;
   color: #fff;
   padding: clamp(2.5rem, 5vw, 4rem) var(--sl-content-pad-x);
