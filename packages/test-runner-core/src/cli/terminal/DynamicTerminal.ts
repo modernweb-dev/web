@@ -10,8 +10,10 @@ interface EventMap {
   input: string;
 }
 
+type MutableConsole = { -readonly [K in keyof Console]: Console[K] };
+
 export class DynamicTerminal extends EventEmitter<EventMap> {
-  private originalFunctions: Partial<Console> = {};
+  private originalFunctions: Partial<MutableConsole> = {};
   private previousDynamic: string[] = [];
   private started = false;
   private bufferedConsole = new BufferedConsole();
@@ -108,11 +110,12 @@ export class DynamicTerminal extends EventEmitter<EventMap> {
    * prevents this.
    */
   private interceptConsoleOutput() {
+    const mutableConsole: MutableConsole = console;
     for (const key of Object.keys(console) as (keyof Console)[]) {
       if (typeof console[key] === 'function') {
         this.originalFunctions[key] = console[key] as any;
 
-        console[key] = new Proxy(console[key], {
+        mutableConsole[key] = new Proxy(console[key], {
           apply: (target, thisArg, argArray) => {
             (this.bufferedConsole.console[key] as any)(...argArray);
             if (this.pendingConsoleFlush) {
