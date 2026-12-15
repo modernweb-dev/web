@@ -18,8 +18,9 @@
 /**
  * Ported from Playwright 1.56 `crAccessibility.ts` and `accessibility.ts`, which
  * Playwright 1.57 removed. Changes: only the `interestingOnly: true` mode, the
- * tree is read through a public CDP session, and the leaf roles include the
- * `image` and `meter` role names that Chromium reports.
+ * tree is read through a public CDP session, the leaf roles include the `image`
+ * and `meter` role names that Chromium reports, and landmarks and labelled groups
+ * are kept with their child nodes.
  */
 import type { playwright } from '@web/test-runner-playwright';
 
@@ -94,6 +95,23 @@ const LEAF_ROLES = new Set([
   'progressbar',
 ]);
 
+// Puppeteer keeps the same landmark roles.
+const LANDMARK_ROLES = new Set([
+  'banner',
+  'complementary',
+  'contentinfo',
+  'form',
+  'main',
+  'navigation',
+  'region',
+  'search',
+]);
+
+const GROUP_ROLES = new Set(['group', 'radiogroup']);
+
+// Roles that keep their child nodes when they are focusable and have a name.
+const CONTAINER_ROLES = new Set(['WebArea', 'RootWebArea', ...LANDMARK_ROLES, ...GROUP_ROLES]);
+
 const TEXT_ROLES = new Set(['LineBreak', 'text', 'InlineTextBox', 'StaticText']);
 
 // The key order follows the snapshot of Playwright 1.56.
@@ -156,17 +174,17 @@ function isLeafNode(node: TreeNode) {
   if (isPlainTextField(node) || TEXT_ROLES.has(node.role)) return true;
   if (LEAF_ROLES.has(node.role)) return true;
   if (hasFocusableChild(node)) return false;
-  if (node.focusable && node.role !== 'WebArea' && node.role !== 'RootWebArea' && node.name) {
-    return true;
-  }
+  if (node.focusable && node.name && !CONTAINER_ROLES.has(node.role)) return true;
   return node.role === 'heading' && !!node.name;
 }
 
 function isInteresting(node: TreeNode, insideControl: boolean) {
   if (node.role === 'Ignored' || node.hidden) return false;
+  if (LANDMARK_ROLES.has(node.role)) return true;
   if (node.focusable || node.richlyEditable) return true;
   if (CONTROL_ROLES.has(node.role)) return true;
   if (insideControl) return false;
+  if (GROUP_ROLES.has(node.role) && (node.name || node.payload.description?.value)) return true;
   return isLeafNode(node) && !!node.name;
 }
 

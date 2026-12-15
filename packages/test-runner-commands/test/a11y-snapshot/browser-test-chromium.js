@@ -66,7 +66,60 @@ it('returns the page tree with only interesting nodes', async () => {
     orientation: 'horizontal',
     value: 5,
   });
-  expect(find('Navigation')).to.equal(null);
+  expect(findAccessibilityNode(snapshot, node => node.role === 'generic')).to.equal(null);
+});
+
+it('returns landmarks with their child nodes', async () => {
+  const snapshot = await a11ySnapshot();
+  const find = name => findAccessibilityNode(snapshot, node => node.name === name);
+  expect(find('Navigation')).to.deep.equal({
+    role: 'navigation',
+    name: 'Navigation',
+    children: [{ role: 'text', name: 'Text' }],
+  });
+});
+
+it('returns groups with a name or a description', async () => {
+  container.innerHTML = `
+    <div id="named" role="group" aria-label="Dates"><input aria-label="Start"></div>
+    <div id="described" role="radiogroup" aria-description="Pick one">
+      <input type="radio" aria-label="Small">
+    </div>
+    <div id="unnamed" role="group"><input aria-label="Other"></div>
+  `;
+  expect(await a11ySnapshot({ selector: '#named' })).to.deep.equal({
+    role: 'group',
+    name: 'Dates',
+    children: [{ role: 'textbox', name: 'Start' }],
+  });
+  const described = await a11ySnapshot({ selector: '#described' });
+  expect(described).to.include({ role: 'radiogroup', name: '', description: 'Pick one' });
+  expect(described.children).to.deep.equal([{ role: 'radio', name: 'Small', checked: false }]);
+
+  const snapshot = await a11ySnapshot();
+  const isUnnamedGroup = node => node.role === 'group' && !node.name;
+  expect(findAccessibilityNode(snapshot, isUnnamedGroup)).to.equal(null);
+  expect(findAccessibilityNode(snapshot, node => node.name === 'Other')).to.deep.equal({
+    role: 'textbox',
+    name: 'Other',
+  });
+});
+
+it('returns focusable landmarks and groups with their child nodes', async () => {
+  container.innerHTML = `
+    <main id="main" tabindex="-1" aria-label="Content"><p>Text</p></main>
+    <div id="group" role="group" tabindex="0" aria-label="Dates"><p>Text</p></div>
+  `;
+  expect(await a11ySnapshot({ selector: '#main' })).to.deep.equal({
+    role: 'main',
+    name: 'Content',
+    children: [{ role: 'text', name: 'Text' }],
+  });
+  expect(await a11ySnapshot({ selector: '#group' })).to.deep.equal({
+    role: 'group',
+    name: 'Dates',
+    children: [{ role: 'text', name: 'Text' }],
+  });
 });
 
 it('returns nodes from shadow DOM and element internals', async () => {
