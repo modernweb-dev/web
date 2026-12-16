@@ -14,6 +14,7 @@
     "@astrojs/markdown-remark": "^7.3.0",
     "@astrojs/starlight": "^0.43.2",
     "astro": "^7.4.14",
+    "astro-broken-links-checker": "^2.0.0",
     "github-slugger": "^2.0.0",
     "sharp": "^0.35.6",
     "unist-util-visit": "^5.2.0",

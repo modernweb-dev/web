@@ -1,5 +1,6 @@
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
+import astroBrokenLinksChecker from 'astro-broken-links-checker';
 import { defineConfig } from 'astro/config';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { documentationLinks, liveHtmlExamples } from './markdown.mjs';
@@ -22,6 +23,10 @@ export default defineConfig({
   },
   markdown: { processor: unified({ remarkPlugins: [documentationLinks, liveHtmlExamples] }) },
   integrations: [
+    astroBrokenLinksChecker({
+      checkExternalLinks: false,
+      throwError: true,
+    }),
     starlight({
       title: 'Modern Web',
       description: 'Guides, tools and libraries for modern web development.',
