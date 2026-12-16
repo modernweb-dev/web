@@ -1,5 +1,11 @@
 # @web/test-runner-commands
 
+## 1.1.1
+
+### Patch Changes
+
+- 88eac1d: Keep landmarks and labelled groups outside controls in Playwright Chromium `a11ySnapshot`.
+
 ## 1.1.0
 
 ### Minor Changes
