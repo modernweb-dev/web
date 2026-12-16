@@ -47,9 +47,6 @@ jobs:
       - name: Build specific packages for production
         run: npm run build:production
 
-      - name: Sync blog to dev.to
-        run: DEV_TO_GIT_TOKEN=${{ secrets.DEV_TO_GIT_TOKEN }} npm run dev-to-git
-
       - name: Create Release Pull Request or Publish to npm
         id: changesets
         uses: changesets/action@v2
