@@ -86,10 +86,9 @@ export class EsbuildPlugin implements Plugin {
       return;
     }
 
-    const filePath = getRequestFilePath(context.url, this.config!.rootDir);
-    const fileDir = path.dirname(filePath);
-
     if (this.tsconfigPaths) {
+      const filePath = getRequestFilePath(context.url, this.config!.rootDir);
+      const fileDir = path.dirname(filePath);
       const resolvedPathAlias = await resolveTsconfigPathImport(
         source,
         fileDir,
@@ -108,6 +107,8 @@ export class EsbuildPlugin implements Plugin {
 
     // a TS file imported a .js file relatively, but they might intend to import a .ts file instead
     // check if the .ts file exists, and rewrite it in that case
+    const filePath = getRequestFilePath(context.url, this.config!.rootDir);
+    const fileDir = path.dirname(filePath);
     const importAsTs = source.substring(0, source.length - 3) + '.ts';
     const importedTsFilePath = path.join(fileDir, importAsTs);
     if (!(await fileExists(importedTsFilePath))) {

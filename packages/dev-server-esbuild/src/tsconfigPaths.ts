@@ -236,6 +236,17 @@ export async function resolveTsconfigPathImport(
   const specifier = queryOrHashIdx === -1 ? source : source.slice(0, queryOrHashIdx);
   const suffixQuery = queryOrHashIdx === -1 ? '' : source.slice(queryOrHashIdx);
 
+  // Per TypeScript module resolution, tsconfig `paths` apply only to non-relative specifiers.
+  if (
+    specifier === '.' ||
+    specifier === '..' ||
+    specifier.startsWith('./') ||
+    specifier.startsWith('../') ||
+    specifier.startsWith('/')
+  ) {
+    return undefined;
+  }
+
   for (const entry of tsconfigPaths.entries) {
     let matchedWildcard: string | undefined;
     if (!entry.hasWildcard) {
@@ -258,12 +269,12 @@ export async function resolveTsconfigPathImport(
 
     for (const target of entry.targets) {
       const substituted =
-        matchedWildcard !== undefined ? target.replace('*', matchedWildcard) : target;
+        matchedWildcard !== undefined ? target.replace('*', () => matchedWildcard) : target;
       const candidatePath = path.resolve(tsconfigPaths.baseDir, substituted);
       const resolvedFile = await resolveCandidateFile(candidatePath, tsFileExtensions);
       if (resolvedFile) {
         let rel = path.relative(importerDir, resolvedFile).split(path.sep).join('/');
-        if (!rel.startsWith('.')) {
+        if (!rel.startsWith('./') && !rel.startsWith('../')) {
           rel = `./${rel}`;
         }
         return `${rel}${suffixQuery}`;
