@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "paths": {
+      "@alias_root/*": ["./*"],
+      "@alias/*": ["./non-existent/*", "./*"],
+      "@alias/b/*": ["./a/b/*"],
+      "@exact-z": ["./a/b/z"]
+    }
+  }
+}
