@@ -49,9 +49,6 @@
       "path": "../dev-server-esbuild/tsconfig.json"
     },
     {
-      "path": "../dev-server-legacy/tsconfig.json"
-    },
-    {
       "path": "../dev-server/tsconfig.json"
     },
     {

@@ -1,4 +1,3 @@
-import { legacyPlugin } from '@web/dev-server-legacy';
 import type { BrowserLauncher, TestRunnerCoreConfig } from '@web/test-runner-core';
 import { runTests } from '@web/test-runner-core/test-helpers';
 import { describe, it } from 'node:test';
@@ -16,7 +15,6 @@ export function runManyTests(
             ...(config.files ?? []),
             resolve(import.meta.dirname, 'browser-tests', '*.test.js'),
           ],
-          plugins: [...(config.plugins ?? []), legacyPlugin()],
         }),
       ]);
     });
