@@ -20,6 +20,11 @@ import path from 'path';
 import { promisify } from 'util';
 
 import { getEsbuildTarget } from './getEsbuildTarget.js';
+import {
+  ParsedTsconfigPaths,
+  parseTsconfigPaths,
+  resolveTsconfigPathImport,
+} from './tsconfigPaths.js';
 
 const filteredWarnings = ['Unsupported source map comment'];
 
@@ -51,6 +56,7 @@ export class EsbuildPlugin implements Plugin {
   private logger?: Logger;
   private transformedHtmlFiles: string[] = [];
   private tsconfigRaw?: string;
+  private tsconfigPaths?: ParsedTsconfigPaths;
   name = 'esbuild';
 
   constructor(esbuildConfig: EsbuildConfig) {
@@ -62,6 +68,7 @@ export class EsbuildPlugin implements Plugin {
     this.logger = logger;
     if (this.esbuildConfig.tsconfig) {
       this.tsconfigRaw = await promisify(fs.readFile)(this.esbuildConfig.tsconfig, 'utf8');
+      this.tsconfigPaths = parseTsconfigPaths(this.esbuildConfig.tsconfig, this.tsconfigRaw);
     }
   }
 
@@ -77,6 +84,20 @@ export class EsbuildPlugin implements Plugin {
     if (!this.esbuildConfig.tsFileExtensions.includes(fileExtension)) {
       // only handle typescript files
       return;
+    }
+
+    if (this.tsconfigPaths) {
+      const filePath = getRequestFilePath(context.url, this.config!.rootDir);
+      const fileDir = path.dirname(filePath);
+      const resolvedPathAlias = await resolveTsconfigPathImport(
+        source,
+        fileDir,
+        this.tsconfigPaths,
+        this.esbuildConfig.tsFileExtensions,
+      );
+      if (resolvedPathAlias) {
+        return resolvedPathAlias;
+      }
     }
 
     if (!source.endsWith('.js') || !source.startsWith('.')) {

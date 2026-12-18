@@ -282,4 +282,48 @@ class Bar {
       server.stop();
     }
   });
+
+  it('resolves tsconfig paths aliases in TS files', async () => {
+    const { server, host } = await createTestServer({
+      rootDir: path.join(import.meta.dirname, 'fixture'),
+      plugins: [
+        {
+          name: 'test',
+          serve(context) {
+            if (context.path === '/a/b/alias-test.ts') {
+              return `
+import '@alias_root/x.js';
+import '@alias_root/x';
+import '@alias_root/1.js';
+import '@alias/a/y.js';
+import '@alias/b/z';
+import '@exact-z';
+import '@alias_root/does-not-exist.js';
+import 'bare-package';
+`;
+            }
+          },
+        },
+        esbuildPlugin({
+          ts: true,
+          tsconfig: path.join(import.meta.dirname, 'fixture', 'tsconfig-with-paths.json'),
+        }),
+      ],
+    });
+
+    try {
+      const response = await fetch(`${host}/a/b/alias-test.ts`);
+      const text = await response.text();
+
+      assert.strictEqual(response.status, 200);
+      assertIncludes(text, 'import "../../x.ts";');
+      assertIncludes(text, 'import "../../1.js";');
+      assertIncludes(text, 'import "../y.ts";');
+      assertIncludes(text, 'import "./z.ts";');
+      assertIncludes(text, 'import "@alias_root/does-not-exist.js";');
+      assertIncludes(text, 'import "bare-package";');
+    } finally {
+      server.stop();
+    }
+  });
 });
