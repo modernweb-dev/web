@@ -1,5 +1,4 @@
 import { createSauceLabsLauncher } from '@web/test-runner-saucelabs';
-import { legacyPlugin } from '@web/dev-server-legacy';
 
 const sauceLabsCapabilities = {
   build: `modern-web ${process.env.GITHUB_REF || 'local'} build ${
@@ -21,7 +20,6 @@ export default {
   files: 'demo/test/pass-!(commands)*.test.js',
   rootDir: '../..',
   nodeResolve: true,
-  plugins: [legacyPlugin()],
   browsers: [
     sauceLabsLauncher({
       browserName: 'chrome',
@@ -47,11 +45,6 @@ export default {
     //   browserName: 'firefox',
     //   browserVersion: 'latest',
     //   platformName: 'Windows 10',
-    // }),
-    // sauceLabsLauncher({
-    //   browserName: 'internet explorer',
-    //   browserVersion: '11.0',
-    //   platformName: 'Windows 7',
     // }),
   ],
   browserStartTimeout: 1000 * 60 * 1,

@@ -17,11 +17,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {},
-  "dependencies": {
-    "@web/dev-server-legacy": "^3.0.1",
-    "@web/test-runner-core": "^1.0.3"
-  },
   "devDependencies": {
+    "@web/test-runner-core": "^1.0.3",
     "chai": "^6.0.0"
   }
 }

@@ -50,9 +50,6 @@
       "path": "./packages/dev-server-esbuild/tsconfig.json"
     },
     {
-      "path": "./packages/dev-server-legacy/tsconfig.json"
-    },
-    {
       "path": "./packages/test-runner-commands/tsconfig.json"
     },
     {
