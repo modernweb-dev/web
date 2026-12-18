@@ -49,7 +49,7 @@
   ],
   "dependencies": {
     "@mdx-js/mdx": "^3.0.0",
-    "@rollup/plugin-node-resolve": "^15.1.0",
+    "@rollup/plugin-node-resolve": "^16.1.0",
     "@rollup/plugin-replace": "^6.0.2",
     "@web/config-loader": "^1.0.1",
     "@web/dev-server": "^1.0.1",
