@@ -14,8 +14,8 @@ Rollup plugin for injecting a [Polyfills Loader](./polyfills-loader.md) into a H
 With a single build output a runtime loader is injected to load polyfills on browsers which don't support certain features.
 
 ```js
-import html from '@web/rollup-plugin-html';
-import polyfillsLoader from '@web/rollup-plugin-polyfills-loader';
+import { rollupPluginHTML as html } from '@web/rollup-plugin-html';
+import { polyfillsLoader } from '@web/rollup-plugin-polyfills-loader';
 
 export default {
   output: { dir: 'dist' },
@@ -37,8 +37,8 @@ export default {
 When you have multiple rollup build outputs, the polyfills loader can load the modern or legacy build based on the browser.
 
 ```js
-import html from '@web/rollup-plugin-html';
-import polyfillsLoader from '@web/rollup-plugin-polyfills-loader';
+import { rollupPluginHTML as html } from '@web/rollup-plugin-html';
+import { polyfillsLoader } from '@web/rollup-plugin-polyfills-loader';
 
 // create an instance of the HTML plugin
 const htmlPlugin = html({ input: 'index.html' });
@@ -82,8 +82,8 @@ export default {
 By default the polyfills loader script is inlined into the HTML. You can configure the plugin to create an external script:
 
 ```js
-import html from '@web/rollup-plugin-html';
-import polyfillsLoader from '@web/rollup-plugin-polyfills-loader';
+import { rollupPluginHTML as html } from '@web/rollup-plugin-html';
+import { polyfillsLoader } from '@web/rollup-plugin-polyfills-loader';
 
 export default {
   output: { dir: 'dist' },
