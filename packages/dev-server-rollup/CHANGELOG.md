@@ -1,5 +1,11 @@
 # @web/dev-server-rollup
 
+## 1.0.2
+
+### Patch Changes
+
+- 02e1e18: Upgrade `@rollup/plugin-node-resolve` to v16.
+
 ## 1.0.1
 
 ### Patch Changes

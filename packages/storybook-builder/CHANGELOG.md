@@ -1,5 +1,13 @@
 # @web/storybook-builder
 
+## 1.0.3
+
+### Patch Changes
+
+- 02e1e18: Upgrade `@rollup/plugin-node-resolve` to v16.
+- Updated dependencies [02e1e18]
+  - @web/dev-server-rollup@1.0.2
+
 ## 1.0.2
 
 ### Patch Changes
