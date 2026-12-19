@@ -179,8 +179,32 @@ describe('resetMouse', () => {
   });
 
   afterEach(() => {
-    document.addEventListener('mouseup', spy);
+    document.removeEventListener('mouseup', spy);
     document.removeEventListener('mousemove', spy);
+  });
+
+  it('moves to the origin without releasing buttons that are already up', async () => {
+    await sendMouse({ type: 'move', position: [100, 100] });
+    spy.resetHistory();
+
+    await resetMouse();
+
+    expect(spy.getEvents()).to.have.lengthOf(1);
+    expect(spy.getLastEvent()).to.include({ type: 'mousemove', x: 0, y: 0, buttons: 0 });
+  });
+
+  it('releases only the buttons that are still pressed', async () => {
+    await sendMouse({ type: 'move', position: [100, 100] });
+    await sendMouse({ type: 'down' });
+    await sendMouse({ type: 'down', button: 'right' });
+    await sendMouse({ type: 'up', button: 'right' });
+    spy.resetHistory();
+
+    await resetMouse();
+
+    expect(spy.getEvents()).to.have.lengthOf(2);
+    expect(spy.getEvents()[0]).to.include({ type: 'mouseup', button: 0, buttons: 0 });
+    expect(spy.getEvents()[1]).to.include({ type: 'mousemove', x: 0, y: 0, buttons: 0 });
   });
 
   it('can reset mouse', async () => {
