@@ -2,6 +2,7 @@ import getStream from 'get-stream';
 import isStream from 'is-stream';
 import { isBinaryFile } from 'isbinaryfile';
 import { Context } from 'koa';
+import { isUtf8 } from 'node:buffer';
 import { spawn } from 'node:child_process';
 import path from 'path';
 
@@ -49,11 +50,13 @@ export async function getResponseBody(ctx: Context): Promise<string | Buffer> {
       throw new RequestCancelledError();
     }
 
-    if (canStringify) {
+    // isBinaryFile only samples the start of the file. For non-text types, make
+    // sure decoding the entire buffer as UTF-8 won't replace bytes.
+    if (canStringify && (ctx.response.is('text/*', 'js', 'json') || isUtf8(ctx.body))) {
       ctx.body = ctx.body.toString();
     }
 
-    return ctx.body as string;
+    return ctx.body as string | Buffer;
   }
 
   if (typeof ctx.body === 'string') {

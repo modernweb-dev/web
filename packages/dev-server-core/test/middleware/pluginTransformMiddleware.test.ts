@@ -1,10 +1,42 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, it } from 'node:test';
 
 import { assertIncludes, fetchText } from '../../../../test-helpers/node.js';
 import { createTestServer } from '../helpers.ts';
 
 describe('plugin-transform middleware', () => {
+  it('preserves binary data with a text-like prefix when a transform plugin is active', async t => {
+    const rootDir = await mkdtemp(path.join(tmpdir(), 'wds-transform-'));
+    t.after(() => rm(rootDir, { recursive: true, force: true }));
+    const data = Buffer.concat([Buffer.alloc(1024, 'a'), Buffer.from([0xff])]);
+    await writeFile(path.join(rootDir, 'data.bin'), data);
+
+    let pluginBody: unknown;
+    const { host, server } = await createTestServer({
+      rootDir,
+      plugins: [
+        {
+          name: 'test',
+          transform(ctx) {
+            pluginBody = ctx.body;
+          },
+        },
+      ],
+    });
+
+    try {
+      const response = await fetch(`${host}/data.bin`);
+      assert.equal(response.status, 200);
+      assert.ok(Buffer.isBuffer(pluginBody));
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()), data);
+    } finally {
+      await server.stop();
+    }
+  });
+
   it('can transform a served file', async () => {
     const { host, server } = await createTestServer({
       plugins: [
