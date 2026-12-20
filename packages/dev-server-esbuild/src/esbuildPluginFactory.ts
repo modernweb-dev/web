@@ -7,6 +7,7 @@ export interface EsBuildPluginArgs {
   js?: boolean;
   ts?: boolean;
   json?: boolean;
+  css?: boolean;
   jsx?: boolean;
   tsx?: boolean;
   jsxFactory?: string;
@@ -35,6 +36,9 @@ export function esbuildPlugin(args: EsBuildPluginArgs = {}): Plugin {
   }
   if (args.json) {
     loaders['.json'] = 'json';
+  }
+  if (args.css) {
+    loaders['.css'] = 'css';
   }
   if (args.js) {
     loaders['.js'] = 'js';
