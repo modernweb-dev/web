@@ -106,3 +106,21 @@ describe('mjs package', () => {
     assert.deepStrictEqual(result, { foo: 'bar' });
   });
 });
+
+it('stops looking for package.json after checking the filesystem root', async t => {
+  const fs = require('node:fs/promises');
+  const getPackageType = require('../src/getPackageType');
+  const root = path.parse(__dirname).root;
+  const checked = [];
+
+  // Bound the walk even if it tries to visit the root again.
+  t.mock.method(fs, 'access', async file => {
+    checked.push(file);
+    if (file !== root || checked.length > 1) {
+      throw new Error('Not found');
+    }
+  });
+
+  assert.equal(await getPackageType(root), 'commonjs');
+  assert.deepStrictEqual(checked, [root, path.join(root, 'package.json')]);
+});
