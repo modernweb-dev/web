@@ -20,7 +20,11 @@ async function getPackageType(basedir) {
         return pkgJson.type || 'commonjs';
       }
 
-      currentPath = path.resolve(currentPath, '..');
+      const parentPath = path.resolve(currentPath, '..');
+      if (parentPath === currentPath) {
+        break;
+      }
+      currentPath = parentPath;
     }
   } catch (e) {
     // don't log any error
