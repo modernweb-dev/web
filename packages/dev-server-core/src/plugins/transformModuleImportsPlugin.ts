@@ -190,7 +190,7 @@ export async function transformImports(
     }
   }
 
-  if (lastIndex < code.length - 1) {
+  if (lastIndex < code.length) {
     resolvedSource += `${code.substring(lastIndex, code.length)}`;
   }
 
