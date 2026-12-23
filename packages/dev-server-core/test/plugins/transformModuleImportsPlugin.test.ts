@@ -57,7 +57,18 @@ describe('transformImports()', () => {
       defaultResolveImport,
     );
 
-    assert.equal(result, "import 'RESOLVED__my-module/bar/index.js");
+    assert.equal(result, "import 'RESOLVED__my-module/bar/index.js'");
+  });
+
+  it('preserves the last character when the file ends right after an import', async () => {
+    for (const [code, expected] of [
+      ["import 'my-module'", "import 'RESOLVED__my-module'"],
+      ["export * from './a.js'", "export * from 'RESOLVED__./a.js'"],
+      ["import('./a.js')", "import('RESOLVED__./a.js')"],
+    ]) {
+      const result = await transformImports(code, defaultFilePath, defaultResolveImport);
+      assert.equal(result, expected);
+    }
   });
 
   it('resolves dynamic imports', async () => {
