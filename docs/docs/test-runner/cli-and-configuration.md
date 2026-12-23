@@ -46,6 +46,16 @@ You can also use the shorthand `wtr` command:
 
     wtr test/**/*.test.js --node-resolve --esbuild-target auto
 
+## Tuning test runs
+
+Set `--concurrency` to limit how many test files each browser launcher runs at once. Use `--concurrent-browsers` to limit the number of active launchers.
+
+This command runs up to two files per browser, four in total:
+
+```sh
+wtr "test/**/*.test.js" --playwright --browsers chromium firefox --concurrent-browsers 2 --concurrency 2
+```
+
 ## esbuild target
 
 The `--esbuild-target` flag uses the [@web/dev-server-esbuild plugin](https://modern-web.dev/docs/dev-server/plugins/esbuild/) to compile JS to a compatible language version. Depending on what language features you are using and the browsers you are testing on, you may not need this flag.
