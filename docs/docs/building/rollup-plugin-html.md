@@ -297,6 +297,33 @@ export default {
 };
 ```
 
+For custom options, install [html-minifier-terser](https://github.com/terser/html-minifier-terser), the minifier used by the built-in option:
+
+```sh
+npm install --save-dev html-minifier-terser
+```
+
+```js
+import { minify as minifyHtml } from 'html-minifier-terser';
+import { rollupPluginHTML as html } from '@web/rollup-plugin-html';
+
+export default {
+  input: 'index.html',
+  output: { dir: 'dist' },
+  plugins: [
+    html({
+      transformHtml: html =>
+        minifyHtml(html, {
+          collapseWhitespace: true,
+          removeComments: true,
+        }),
+    }),
+  ],
+};
+```
+
+The transform receives the generated HTML after the plugin has injected asset and script URLs (when enabled), and it can return a promise. Leave `minify` disabled (the default) to avoid running the built-in HTML minifier afterwards.
+
 ### CSS bundling and minification
 
 It's implemented via [Lightning CSS](https://lightningcss.dev/).
