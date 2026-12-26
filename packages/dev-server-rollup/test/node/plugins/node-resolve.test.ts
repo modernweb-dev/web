@@ -170,6 +170,32 @@ describe('@rollup/plugin-node-resolve', () => {
     }
   });
 
+  it('files outside root directory can import files inside root directory', async () => {
+    const { server, host } = await createTestServer({
+      rootDir: path.resolve(
+        import.meta.dirname,
+        '..',
+        'fixtures',
+        'circular-outside-root',
+        'node_modules',
+        'package-inside',
+      ),
+      plugins: [nodeResolve()],
+    });
+
+    try {
+      const outsideUrl = '/__wds-outside-root__/1/package-outside/index.js';
+      const insideText = await fetchText(`${host}/index.js`);
+      assertIncludes(insideText, `import '${outsideUrl}'`);
+
+      const outsideText = await fetchText(`${host}${outsideUrl}`);
+      const [, specifier] = outsideText.match(/import '(.*)'/)!;
+      assert.equal(new URL(specifier, `${host}${outsideUrl}`).href, `${host}/index.js`);
+    } finally {
+      server.stop();
+    }
+  });
+
   it('node modules resolved outside root directory are rewritten with commonjs', async () => {
     const { server, host } = await createTestServer({
       rootDir: path.resolve(import.meta.dirname, '..', 'fixtures', 'resolve-outside-dir', 'src'),
