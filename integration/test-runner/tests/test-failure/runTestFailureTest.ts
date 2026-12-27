@@ -1,4 +1,3 @@
-import { legacyPlugin } from '@web/dev-server-legacy';
 import type { BrowserLauncher, TestRunnerCoreConfig, TestSession } from '@web/test-runner-core';
 import { runTests } from '@web/test-runner-core/test-helpers';
 import assert from 'node:assert/strict';
@@ -40,7 +39,6 @@ export function runTestFailureTest(
             ...(config.files ?? []),
             resolve(import.meta.dirname, 'browser-tests', '*.test.js'),
           ],
-          plugins: [...(config.plugins ?? []), legacyPlugin()],
         },
         undefined,
         { allowFailure: true, reportErrors: false },

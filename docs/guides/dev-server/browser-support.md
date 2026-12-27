@@ -53,33 +53,6 @@ export default {
 
 Read more about the esbuild plugin [here](../../docs/dev-server/plugins/esbuild.md).
 
-## Legacy browsers
-
-If you need to test on browsers that don't support es modules and modern javascript, such as Internet Explorer 11, you can use the `@web/dev-server-legacy` plugin.
-
-Install the plugin:
-
-```
-npm i --save-dev @web/dev-server @web/dev-server-legacy
-```
-
-Add a `web-dev-server.config.mjs`:
-
-```js
-import { legacyPlugin } from '@web/dev-server-legacy';
-
-export default {
-  plugins: [
-    // make sure this plugin is always last
-    legacyPlugin(),
-  ],
-};
-```
-
-This plugin will polyfill es modules, transform your code to es5, and add polyfills for common browser features.
-
-Read more about the legacy plugin [here](../../docs/dev-server/plugins/legacy.md).
-
 ## Learn more
 
 All the code is available on [github](https://github.com/modernweb-dev/example-projects/tree/master/guides/dev-server).

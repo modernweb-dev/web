@@ -1,4 +1,3 @@
-import { legacyPlugin } from '@web/dev-server-legacy';
 import type {
   BrowserLauncher,
   TestRunnerCoreConfig,
@@ -31,7 +30,6 @@ export function runConfigGroupsTest(
       const result = await runTests(
         {
           ...config,
-          plugins: [...(config.plugins ?? []), legacyPlugin()],
         },
         groupConfigs,
       );

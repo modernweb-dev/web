@@ -141,7 +141,6 @@ Official dev server plugins:
 - [@web/dev-server-esbuild](https://modern-web.dev/docs/dev-server/plugins/esbuild/) for JSX, TS and JS transformation
 - [@web/dev-server-rollup](https://modern-web.dev/docs/dev-server/plugins/rollup/) for reusing rollup plugins
 - [@web/dev-server-import-maps](https://modern-web.dev/docs/dev-server/plugins/import-maps/) for injecting or polyfilling import maps
-- [@web/dev-server-legacy](https://modern-web.dev/docs/dev-server/plugins/legacy/) for usage on legacy browsers
 - [@web/dev-server-hmr](https://modern-web.dev/docs/dev-server/plugins/hmr/) for hot module replacement with es modules
 
 Useful rollup plugins:

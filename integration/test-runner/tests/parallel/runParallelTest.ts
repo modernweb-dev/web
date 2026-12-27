@@ -1,4 +1,3 @@
-import { legacyPlugin } from '@web/dev-server-legacy';
 import type { BrowserLauncher, TestRunnerCoreConfig } from '@web/test-runner-core';
 import { runTests } from '@web/test-runner-core/test-helpers';
 import { describe, it } from 'node:test';
@@ -19,7 +18,6 @@ export function runParallelTest(
             ...(configA.files ?? []),
             resolve(import.meta.dirname, 'browser-tests', '*.test.js'),
           ],
-          plugins: [...(configA.plugins ?? []), legacyPlugin()],
         }),
 
         runTests({
@@ -28,7 +26,6 @@ export function runParallelTest(
             ...(configB.files ?? []),
             resolve(import.meta.dirname, 'browser-tests', '*.test.js'),
           ],
-          plugins: [...(configB.plugins ?? []), legacyPlugin()],
         }),
       ]);
     });
