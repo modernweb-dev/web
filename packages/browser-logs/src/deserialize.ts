@@ -22,6 +22,27 @@ function isValidIdentifier(name: string): boolean {
   return SAFE_IDENTIFIER_RE.test(name);
 }
 
+/**
+ * Creates an empty function named `rawName`, falling back to `fallbackName`.
+ *
+ * Passing `isValidIdentifier` does not make a name usable here: every reserved
+ * word (`class`, `function`, `null`, `return`, ...) matches the identifier
+ * pattern and still cannot name a function. `new Function` then throws a
+ * SyntaxError, which escapes the reviver and `JSON.parse`, so `deserialize`
+ * discards the whole payload instead of just this one value. Catching it keeps
+ * the rest of the log and degrades only the name. The construction is guarded
+ * rather than the name checked against a word list, because which names are
+ * reserved depends on the language version and a list would drift.
+ */
+function createNamedFunction(rawName: string, fallbackName: string, body: string) {
+  const safeName = isValidIdentifier(rawName) ? rawName : fallbackName;
+  try {
+    return new Function(`return function ${safeName}() {${body}}`)();
+  } catch {
+    return new Function(`return function ${fallbackName}() {${body}}`)();
+  }
+}
+
 function createReviver(promises: Promise<unknown>[], options?: DeserializeOptions) {
   const undefinedPropsPerObject = new Map();
 
@@ -58,13 +79,10 @@ function createReviver(promises: Promise<unknown>[], options?: DeserializeOption
           return;
         case 'Function': {
           const rawName = value.name.replace(BOUND_NAME_FUNCTION_REGEX, '');
-          // Only allow names that are valid JS identifiers. Any payload that
-          // tries to inject syntax (parentheses, spaces, commas, etc.) will
-          // fail the check and be replaced with a safe literal fallback.
-          const safeName = isValidIdentifier(rawName) ? rawName : 'anonymous';
-
-          // Create a fake function with the same name. We don't log the function implementation.
-          return new Function(`return function ${safeName}() { /* implementation hidden */ }`)();
+          // Create a fake function with the same name. We don't log the
+          // function implementation. A name that tries to inject syntax
+          // (parentheses, spaces, commas) is replaced with a safe fallback.
+          return createNamedFunction(rawName, 'anonymous', ' /* implementation hidden */ ');
         }
         case 'RegExp':
           // Create a new RegExp using the same parameters
@@ -111,9 +129,7 @@ function createReviver(promises: Promise<unknown>[], options?: DeserializeOption
      */
     if (hasOwnProperty.call(value, KEY_CONSTRUCTOR_NAME)) {
       const rawName = value[KEY_CONSTRUCTOR_NAME];
-      const safeName = isValidIdentifier(rawName) ? rawName : '__unknown__';
-
-      const ConstructorFunction = new Function(`return function ${safeName}(){}`)();
+      const ConstructorFunction = createNamedFunction(rawName, '__unknown__', '');
       Object.setPrototypeOf(value, new ConstructorFunction());
       delete value[KEY_CONSTRUCTOR_NAME];
       return value;
