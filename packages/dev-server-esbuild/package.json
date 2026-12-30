@@ -55,7 +55,7 @@
     "@web/dev-server-core": "^1.0.3",
     "esbuild": "^0.28.1",
     "parse5": "^6.0.1",
-    "ua-parser-js": "^1.0.33"
+    "ua-parser-js": "^1.0.42"
   },
   "devDependencies": {
     "@types/ua-parser-js": "^0.7.35",
