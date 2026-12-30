@@ -15,6 +15,7 @@ interface CreateArgs {
 
 export type CreateBrowserContextFn = (args: CreateArgs) => BrowserContext | Promise<BrowserContext>;
 export type CreatePageFn = (args: CreateArgs & { context: BrowserContext }) => Promise<Page>;
+export type ConnectBrowserFn = () => Promise<Browser>;
 
 export class PlaywrightLauncher implements BrowserLauncher {
   public name: string;
@@ -41,6 +42,7 @@ export class PlaywrightLauncher implements BrowserLauncher {
     createPageFn: CreatePageFn,
     __experimentalWindowFocus__?: boolean,
     concurrency?: number,
+    private readonly connectBrowser?: ConnectBrowserFn,
   ) {
     this.product = product;
     this.launchOptions = launchOptions;
@@ -57,8 +59,9 @@ export class PlaywrightLauncher implements BrowserLauncher {
   }
 
   async stop() {
-    if (this.browser?.isConnected()) {
-      await this.browser.close();
+    const browser = (await this.__launchBrowserPromise?.catch(() => undefined)) ?? this.browser;
+    if (browser?.isConnected()) {
+      await browser.close();
     }
 
     if (this.debugBrowser?.isConnected()) {
@@ -141,12 +144,16 @@ export class PlaywrightLauncher implements BrowserLauncher {
 
     if (!this.browser || !this.browser?.isConnected()) {
       this.__launchBrowserPromise = (async () => {
-        const browser = await playwright[this.product].launch(this.launchOptions);
-        return browser;
+        if (this.connectBrowser) {
+          return this.connectBrowser();
+        }
+        return playwright[this.product].launch(this.launchOptions);
       })();
-      const browser = await this.__launchBrowserPromise;
-      this.browser = browser;
-      this.__launchBrowserPromise = undefined;
+      try {
+        this.browser = await this.__launchBrowserPromise;
+      } finally {
+        this.__launchBrowserPromise = undefined;
+      }
     }
     return this.browser;
   }
