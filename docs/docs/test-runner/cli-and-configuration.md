@@ -63,25 +63,27 @@ We recommend writing the configuration using [node js es module](https://nodejs.
 A config written as es module `web-test-runner.config.mjs`:
 
 ```js
-export default {
+// @ts-check
+export default /** @satisfies {import('@web/test-runner').TestRunnerConfig} */ ({
   concurrency: 10,
   nodeResolve: true,
   watch: true,
   // in a monorepo you need to set set the root dir to resolve modules
   rootDir: '../../',
-};
+});
 ```
 
 A config written as commonjs `web-test-runner.config.js`:
 
 ```js
-module.exports = {
+// @ts-check
+module.exports = /** @satisfies {import('@web/test-runner').TestRunnerConfig} */ ({
   concurrency: 10,
   nodeResolve: true,
   watch: true,
   // in a monorepo you need to set set the root dir to resolve modules
   rootDir: '../../',
-};
+});
 ```
 
 A configuration file accepts most of the command line args camel-cased, with some extra options. These are the full type definitions:
