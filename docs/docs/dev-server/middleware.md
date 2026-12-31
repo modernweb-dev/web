@@ -29,6 +29,29 @@ export default {
 
 </details>
 
+## Compressing responses
+
+You can use [koa-compress](https://github.com/koajs/compress) to test compressed HTTP responses from the dev server.
+
+<details>
+  <summary>Read more</summary>
+
+Install with `npm install --save-dev koa-compress`.
+
+```javascript
+import compress from 'koa-compress';
+
+export default {
+  middleware: [compress()],
+};
+```
+
+The middleware negotiates compression using the client's `Accept-Encoding` request header. Eligible responses may be compressed based on their content type and size. Responses with a known size below the default compression threshold and requests accepting only `identity` are not compressed.
+
+To see compression in action, request a sufficiently large JavaScript or CSS file and inspect the `Content-Encoding` response header in your browser's Network panel.
+
+</details>
+
 ## Enabling range requests
 
 You can add the capability to handle range request using [koa-range](https://github.com/koajs/koa-range). This is often needed to seek audio or video media.
