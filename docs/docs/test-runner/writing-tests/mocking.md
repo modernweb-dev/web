@@ -15,6 +15,51 @@ Sinon ships an es module, you can import it in your tests like this:
 import { stub, spy, useFakeTimers } from 'sinon';
 ```
 
+Use a stub to supply a value without calling the original method. A spy records calls so you can check them afterwards. A mock lets you specify the expected calls before running the code.
+
+For example, you can test a greeting without making a network request:
+
+```js
+import { expect } from 'chai';
+import { createSandbox } from 'sinon';
+
+const api = {
+  async getName() {
+    const response = await fetch('/name');
+    return response.text();
+  },
+};
+
+async function greet(view) {
+  const name = await api.getName();
+  view.show(`Hello ${name}!`);
+}
+
+describe('greet', () => {
+  const sandbox = createSandbox();
+
+  afterEach(() => sandbox.restore());
+
+  it('records the greeting with a spy', async () => {
+    sandbox.stub(api, 'getName').resolves('Ada');
+    const view = { show: sandbox.spy() };
+    await greet(view);
+    expect(view.show.calledOnceWithExactly('Hello Ada!')).to.equal(true);
+  });
+
+  it('checks an expectation with a mock', async () => {
+    sandbox.stub(api, 'getName').resolves('Ada');
+    const view = { show() {} };
+    const mock = sandbox.mock(view);
+    mock.expects('show').once().withExactArgs('Hello Ada!');
+    await greet(view);
+    mock.verify();
+  });
+});
+```
+
+Restoring the sandbox in `afterEach` puts the original `api.getName` back even when a test fails.
+
 ## Mocking es modules
 
 Es modules are immutable, it's not possible to mock or stub imports:
