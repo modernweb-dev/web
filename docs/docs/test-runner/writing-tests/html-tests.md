@@ -7,7 +7,7 @@ sidebar:
 
 HTML files are loaded in the browser as is, and are not processed by a test framework. This way you have full control over the test environment. Depending on which test framework you're using, the way you run your tests can be a little different.
 
-With mocha, you need to define your tests inside the `runTests` function:
+For most Mocha tests, use `runTests` from `@web/test-runner-mocha`. It sets up Mocha with your test runner configuration, waits for your callback to finish registering tests, then runs them and reports the results. If you import tests in the callback, `await` the import so Mocha runs those tests too.
 
 ```html
 <html>
@@ -32,7 +32,9 @@ With mocha, you need to define your tests inside the `runTests` function:
 </html>
 ```
 
-You can also go completely bare bones and not use any test framework. In this case you are responsible for pinging back to the test runner yourself:
+If you need to call `mocha.setup()` and `mocha.run()` yourself, see [Writing HTML tests with Mocha](../test-frameworks/mocha.md#writing-html-tests).
+
+Without a test framework, use the session functions from `@web/test-runner-core` directly. Your code must start the session and supply the test results:
 
 ```html
 <html>
@@ -61,7 +63,6 @@ You can also go completely bare bones and not use any test framework. In this ca
       } catch (error) {
         // notify an error occurred
         sessionFailed(error);
-        return;
       }
     </script>
   </body>

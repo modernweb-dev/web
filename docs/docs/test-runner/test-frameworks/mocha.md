@@ -23,17 +23,20 @@ describe('my test', () => {
 
 ## Writing HTML tests
 
-If you're writing tests as HTML, you can import this library to run tests with mocha:
+Start with [the `runTests` example](../writing-tests/html-tests.md) to use the Mocha options from your test runner configuration.
+
+To choose a different Mocha setup for one HTML file, call `mocha.setup()` and `mocha.run()` yourself. Importing `@web/test-runner-mocha` starts the session. Pass its `sessionFinished` callback to `mocha.run()` to collect and report the results, and call `sessionFailed` if setup or an import fails.
 
 ```html
 <html>
   <body>
     <script type="module">
       import { mocha, sessionFinished, sessionFailed } from '@web/test-runner-mocha';
+      import { expect } from 'chai';
 
       try {
         // setup mocha
-        mocha.setup({ ui: 'bdd' });
+        mocha.setup({ ui: 'bdd', timeout: 5000 });
 
         // write your tests inline
         describe('HTML tests', () => {
@@ -46,9 +49,7 @@ If you're writing tests as HTML, you can import this library to run tests with m
         await import('./my-test.js');
 
         // run the tests, and notify the test runner after finishing
-        mocha.run(() => {
-          sessionFinished();
-        });
+        mocha.run(sessionFinished);
       } catch (error) {
         console.error(error);
         // notify the test runner about errors
