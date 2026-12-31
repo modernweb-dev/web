@@ -75,6 +75,8 @@ function isSendMousePayload(payload: unknown): payload is SendMousePayload {
 }
 
 export function sendMousePlugin(): TestRunnerPlugin<SendMousePayload> {
+  const pressedButtons = new WeakMap<ReturnType<PlaywrightLauncher['getPage']>, Set<MouseButton>>();
+
   return {
     name: 'send-mouse-command',
     async executeCommand({ command, payload, session }): Promise<any> {
@@ -94,12 +96,22 @@ export function sendMousePlugin(): TestRunnerPlugin<SendMousePayload> {
               await page.mouse.click(payload.position[0], payload.position[1], {
                 button: payload.button,
               });
+              pressedButtons.get(page)?.delete(payload.button ?? 'left');
               return true;
-            case 'down':
-              await page.mouse.down({ button: payload.button });
+            case 'down': {
+              const button = payload.button ?? 'left';
+              await page.mouse.down({ button });
+              let buttons = pressedButtons.get(page);
+              if (!buttons) {
+                buttons = new Set();
+                pressedButtons.set(page, buttons);
+              }
+              buttons.add(button);
               return true;
+            }
             case 'up':
               await page.mouse.up({ button: payload.button });
+              pressedButtons.get(page)?.delete(payload.button ?? 'left');
               return true;
           }
         }
@@ -157,9 +169,14 @@ export function sendMousePlugin(): TestRunnerPlugin<SendMousePayload> {
         // handle specific behavior for playwright
         if (session.browser.type === 'playwright') {
           const page = (session.browser as PlaywrightLauncher).getPage(session.id);
-          await page.mouse.up({ button: 'left' });
-          await page.mouse.up({ button: 'middle' });
-          await page.mouse.up({ button: 'right' });
+          const buttons = pressedButtons.get(page);
+          // Releasing an unpressed right button can open a context menu.
+          for (const button of ['left', 'middle', 'right'] as const) {
+            if (buttons?.has(button)) {
+              await page.mouse.up({ button });
+              buttons.delete(button);
+            }
+          }
           await page.mouse.move(0, 0);
           return true;
         }
