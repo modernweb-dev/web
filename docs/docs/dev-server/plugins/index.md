@@ -9,6 +9,5 @@ sidebar:
 - [Esbuild](esbuild.md)
 - [Rollup](rollup.md)
 - [Import Maps](import-maps.md)
-- [Legacy](legacy.md)
 - [Hot Module Replacement](hmr.md)
 - [Storybook](storybook.md)
