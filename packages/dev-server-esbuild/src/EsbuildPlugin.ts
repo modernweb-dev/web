@@ -68,7 +68,8 @@ export class EsbuildPlugin implements Plugin {
   resolveMimeType(context: Context) {
     const fileExtension = path.posix.extname(context.path);
     if (this.esbuildConfig.handledExtensions.includes(fileExtension)) {
-      return 'js';
+      const loader = this.esbuildConfig.loaders[fileExtension];
+      return ['css', 'global-css', 'local-css'].includes(loader) ? 'css' : 'js';
     }
   }
 

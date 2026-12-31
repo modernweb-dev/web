@@ -37,13 +37,26 @@ We expose the following options for esbuild. Most of them are a mirror of the es
 
 ```ts
 type Loader =
-  'js' | 'jsx' | 'ts' | 'tsx' | 'json' | 'text' | 'base64' | 'file' | 'dataurl' | 'binary';
+  | 'js'
+  | 'jsx'
+  | 'ts'
+  | 'tsx'
+  | 'json'
+  | 'css'
+  | 'global-css'
+  | 'local-css'
+  | 'text'
+  | 'base64'
+  | 'file'
+  | 'dataurl'
+  | 'binary';
 
 interface EsbuildPluginArgs {
   target?: string | string[];
   js?: boolean;
   ts?: boolean;
   json?: boolean;
+  css?: boolean;
   jsx?: boolean;
   tsx?: boolean;
   jsxFactory?: string;
@@ -112,6 +125,14 @@ export default {
 ```
 
 ## Examples
+
+**CSS:**
+
+Use `css: true` as shorthand for `loaders: { '.css': 'css' }`. The plugin transforms stylesheets for the configured target and serves them as `text/css`. Load the result with `<link rel="stylesheet" href="/style.css">`.
+
+```js
+esbuildPlugin({ css: true, target: 'chrome60' });
+```
 
 **Typescript:**
 
