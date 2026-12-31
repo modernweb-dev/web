@@ -97,14 +97,15 @@ This allows you to conditionally match on the absolute path and maybe transform 
 
 When `transform` returns `null`, the asset is skipped from being processed.
 
-In this example, we use it to optimize SVG images with [svgo](https://github.com/svg/svgo):
+The transform runs on individual assets before they are emitted, not on JavaScript chunks. For example, install [svgo](https://github.com/svg/svgo) to optimize SVG images:
+
+```sh
+npm install --save-dev svgo
+```
 
 ```js
 import { importMetaAssets } from '@web/rollup-plugin-import-meta-assets';
-const svgo = new SVGO({
-  // See https://github.com/svg/svgo#what-it-can-do
-  plugins: [/* plugins here */],
-});
+import { optimize } from 'svgo';
 
 export default {
   input: 'src/index.js',
@@ -116,7 +117,7 @@ export default {
     importMetaAssets({
       transform: (assetBuffer, assetPath) => {
         return assetPath.endsWith('.svg')
-          ? svgo.optimize(assetBuffer.toString()).then(({ data }) => data)
+          ? optimize(assetBuffer.toString('utf8'), { path: assetPath }).data
           : assetBuffer;
       },
     }),
