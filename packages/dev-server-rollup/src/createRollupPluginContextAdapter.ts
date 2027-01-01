@@ -14,6 +14,8 @@ import {
   TransformPluginContext,
 } from 'rollup';
 
+import { isOutsideRootDir } from './utils.js';
+
 export function createRollupPluginContextAdapter<
   T extends PluginContext | MinimalPluginContext | TransformPluginContext,
 >(
@@ -97,11 +99,21 @@ export function createRollupPluginContextAdapter<
           }
 
           if (resolvedId) {
-            const importerDir = path.dirname(importer);
+            if (path.isAbsolute(resolvedId)) {
+              return { id: resolvedId };
+            }
 
-            return {
-              id: path.isAbsolute(resolvedId) ? resolvedId : path.join(importerDir, resolvedId),
-            };
+            // a relative id is relative to the URL of the importer. For importers outside the root dir
+            // that URL does not match the file path, so an id pointing back inside the root dir
+            // must be resolved from the root dir
+            if (isOutsideRootDir(context.path)) {
+              const browserPath = path.posix.join(path.posix.dirname(context.path), resolvedId);
+              if (!isOutsideRootDir(browserPath)) {
+                return { id: path.join(config.rootDir, browserPath) };
+              }
+            }
+
+            return { id: path.join(path.dirname(importer), resolvedId) };
           }
         }
       }
